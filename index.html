@@ -69,6 +69,19 @@ details summary{cursor:pointer;font-weight:600;color:var(--ac)}svg{max-width:100
 #lap .model-box{min-height:120px}
 #lap .steps span{font-size:12px}
 #lap ol{padding-left:22px}#lap ol li{margin:7px 0}
+
+.explain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.explain-box{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.explain-box b{display:block;color:var(--ac);margin-bottom:4px}
+.glossary-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 14px}
+.glossary-tools input{flex:1;min-width:220px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--cd);color:var(--tx);font:inherit}
+.glossary-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:9px}
+.glossary-item{border:1px solid var(--bd);border-radius:11px;padding:10px 12px;background:var(--cd)}
+.glossary-item b{display:block;color:var(--ac);margin-bottom:3px}
+.glossary-item p{margin:0;font-size:13px;color:var(--tx)}
+.diagram-steps{counter-reset:step;display:grid;gap:9px;margin:10px 0}
+.diagram-step{position:relative;padding:10px 12px 10px 42px;background:var(--bg);border:1px solid var(--bd);border-radius:10px}
+.diagram-step:before{counter-increment:step;content:counter(step);position:absolute;left:11px;top:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:white;font-size:12px;font-weight:700}
 </style></head><body>
 <div class="hero"><div class="w">
 <div><div class="t">TD25602 · Advanced Aerospace Systems Engineering</div><h1>AgroMap Simulator</h1>
@@ -107,7 +120,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--ac)}svg{max-width:100
 <g stroke="#8ce3f1" stroke-width="1.5" fill="none" opacity=".85"><path d="M38 75H108V91"/><path d="M435 78H506V95"/><circle cx="108" cy="91" r="3" fill="#8ce3f1"/><circle cx="435" cy="78" r="3" fill="#8ce3f1"/></g>
 </svg>
 </div></div>
-<nav><div class="w"><button class="on" data-t="sim">Simulator</button><button data-t="bnd">Bandingkan desain</button><button data-t="dia">Diagram</button><button data-t="mbse">Model MBSE</button><button data-t="lap">Laporan &amp; Analisis</button><button data-t="bnt">Bantuan</button></div></nav>
+<nav><div class="w"><button class="on" data-t="sim">Simulator</button><button data-t="bnd">Bandingkan desain</button><button data-t="dia">Diagram</button><button data-t="mbse">Model MBSE</button><button data-t="kamus">Kamus Istilah</button><button data-t="lap">Laporan &amp; Analisis</button><button data-t="bnt">Bantuan</button></div></nav>
 <main class="w">
 <div class="top-actions"><button class="btn g" id="resetAll" type="button">↺ Reset simulasi</button><button class="btn g" id="printPage" type="button">▤ Cetak / PDF</button></div>
 
@@ -148,6 +161,20 @@ details summary{cursor:pointer;font-weight:600;color:var(--ac)}svg{max-width:100
 <g stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#a)"><path d="M114 73H164"/><path d="M262 73H316"/><path d="M424 73H476"/><path d="M578 73H634"/></g>
 <g stroke="#dc2626" stroke-width="1.6" fill="none" marker-end="url(#r)"><path d="M371 124V168"/><path d="M424 195H686V100"/></g>
 <g font-size="10.5" text-anchor="middle"><text x="139" y="66">[cek lulus]</text><text x="289" y="66">[tinggi]</text><text x="450" y="58">[sisa ≤ 48 Wh] R4</text><text x="450" y="70">atau rute selesai</text><text x="606" y="66">[di titik awal]</text><text x="452" y="150" style="fill:#dc2626">[link hilang &gt; 10 s] R5</text><text x="555" y="188" style="fill:#dc2626">[di titik awal]</text></g></svg></div>
+<div class="c">
+ <h2>Cara membaca diagram alur fase terbang</h2>
+ <p>Diagram pertama disebut <b>state machine</b> (diagram keadaan). Diagram ini menunjukkan keadaan atau mode yang sedang dijalankan UAV dan kondisi yang membuatnya berpindah ke mode berikutnya.</p>
+ <div class="diagram-steps">
+  <div class="diagram-step"><b>PreFlightCheck – pemeriksaan sebelum terbang.</b> Sistem memeriksa kesiapan dasar, seperti energi baterai, GPS, dan komunikasi. Jika pemeriksaan lulus, UAV dapat melanjutkan ke lepas landas.</div>
+  <div class="diagram-step"><b>Takeoff – lepas landas.</b> UAV mulai terbang. Pada model ini fase tersebut berlangsung 3 menit dan menggunakan daya propulsi paling besar karena pesawat perlu menghasilkan gaya untuk naik.</div>
+  <div class="diagram-step"><b>Mapping – pemetaan lahan.</b> UAV mengikuti jalur pemetaan selama target 50 menit. Kamera atau sensor aktif sehingga menggunakan energi tambahan.</div>
+  <div class="diagram-step"><b>ReturnHome – perjalanan pulang.</b> UAV kembali ke titik awal. Perpindahan dari Mapping ke ReturnHome terjadi jika rute selesai atau energi tersisa mencapai 48 Wh (aturan R4).</div>
+  <div class="diagram-step"><b>Landing – pendaratan.</b> UAV menyelesaikan penerbangan di titik awal. Pada model ini fase pendaratan berlangsung 3 menit.</div>
+  <div class="diagram-step"><b>Failsafe – tindakan pengamanan otomatis.</b> Jika komunikasi hilang lebih dari 10 detik saat UAV berada dalam fase terbang, sistem berpindah ke Failsafe dan menjalankan keputusan pulang otomatis (RTH).</div>
+ </div>
+ <p><b>Arti kotak, panah, dan tulisan di dekat panah:</b> kotak menunjukkan keadaan UAV; panah menunjukkan arah perpindahan; tulisan dalam tanda kurung siku adalah syarat perpindahan. Misalnya, <i>[sisa ≤ 48 Wh] R4</i> berarti ketika energi tersisa mencapai atau kurang dari 48 Wh, UAV harus menghentikan pemetaan dan pulang.</p>
+ <p class="hint">Catatan: diagram ini menggambarkan rancangan logika operasi. Fungsi failsafe dan RTH tetap perlu dibuktikan melalui pengujian, bukan hanya berdasarkan gambar.</p>
+</div>
 <div class="c"><h2>Aliran daya dan data</h2><p class="hint">Merah = daya (W). Biru putus = data. Dua aliran data menentukan kebutuhan: sisa energi dari baterai ke flight controller (R4) dan heartbeat radio (R5).</p>
 <svg viewBox="0 0 760 250"><defs><marker id="m" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#dc2626"/></marker><marker id="n" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#2563eb"/></marker></defs>
 <g font-size="12" text-anchor="middle"><rect x="10" y="95" width="120" height="56" rx="10" fill="#fcd9d9"/><text x="70" y="119" style="fill:#123">Baterai + BMS</text><text x="70" y="135" font-size="10" style="fill:#123">200 Wh, usable 160</text>
@@ -159,9 +186,41 @@ details summary{cursor:pointer;font-weight:600;color:var(--ac)}svg{max-width:100
 <g stroke="#dc2626" stroke-width="1.6" fill="none" marker-end="url(#m)"><path d="M130 123H188"/><path d="M290 110L368 42"/><path d="M290 125H368"/><path d="M290 140L368 208"/></g>
 <g stroke="#2563eb" stroke-width="1.5" fill="none" stroke-dasharray="5 4" marker-end="url(#n)"><path d="M522 125H588"/><path d="M445 98V64"/><path d="M445 152V186"/><path d="M130 105C150 70 300 75 368 108"/></g>
 <g font-size="10.5" text-anchor="middle"><text x="326" y="68" style="fill:#dc2626">300/90/70 W</text><text x="330" y="118" style="fill:#dc2626">15 W</text><text x="334" y="190" style="fill:#dc2626">10 / 24 W</text><text x="255" y="78" style="fill:#2563eb">sisa energi (R4)</text><text x="556" y="118" style="fill:#2563eb">heartbeat (R5)</text></g></svg></div>
+<div class="c">
+ <h2>Cara membaca diagram aliran daya dan data</h2>
+ <p>Diagram kedua disebut <b>IBD (Internal Block Diagram)</b>. Diagram ini menjelaskan bagaimana bagian-bagian di dalam UAV saling terhubung dan apa yang mengalir di antara bagian tersebut.</p>
+ <div class="explain-grid">
+  <div class="explain-box"><b>Garis merah penuh = aliran daya</b>Energi listrik berasal dari baterai, melewati PDU, lalu didistribusikan ke motor/ESC, flight controller, dan kamera atau sensor. Angka W menunjukkan besar daya pada jalur atau komponen terkait.</div>
+  <div class="explain-box"><b>Garis biru putus-putus = aliran data</b>Informasi dikirim antarbagian. Contohnya, informasi sisa energi dari BMS ke flight controller dipakai untuk keputusan R4.</div>
+  <div class="explain-box"><b>Baterai + BMS</b>Baterai menyimpan energi. BMS memantau kondisi baterai dan menyediakan informasi energi yang tersisa.</div>
+  <div class="explain-box"><b>PDU</b>Power Distribution Unit adalah unit pembagi daya. Bagian ini menyalurkan listrik dari baterai ke perangkat yang membutuhkan.</div>
+  <div class="explain-box"><b>Flight Controller</b>Komputer kendali UAV. Bagian ini mengolah informasi dan menjalankan logika operasi, termasuk keputusan pulang otomatis.</div>
+  <div class="explain-box"><b>Radio ↔ GCS</b>Radio menghubungkan UAV dengan Ground Control Station (stasiun kendali di darat). Sinyal heartbeat digunakan untuk mengetahui apakah komunikasi masih tersambung.</div>
+ </div>
+ <p><b>Contoh alur:</b> baterai mengirim daya ke PDU. PDU membagikan daya ke motor agar UAV dapat terbang dan ke sensor agar lahan dapat direkam. Sementara itu, BMS mengirim informasi sisa energi ke flight controller. Jika sisa energi mencapai ambang R4, flight controller memerintahkan UAV pulang. Jika heartbeat komunikasi hilang lebih dari 10 detik, aturan R5 memicu failsafe.</p>
+ <p class="hint">Angka daya pada diagram adalah nilai asumsi/model dalam laporan, bukan hasil pengukuran langsung pada UAV yang sudah terbang.</p>
+</div>
 <div class="c"><h2>Respons R5 yang dipilih</h2><p>Link hilang &gt; 10 detik → <b>Failsafe: pulang otomatis (RTH)</b>, muatan dimatikan, alarm ke stasiun kendali, tanpa kembali otomatis ke Mapping. Alasan: mendekati stasiun biasanya memulihkan link; energi pulang terburuk (v2 + angin 15%) ≈ 20,1 Wh, sedangkan R4 menjamin sisa ≥ 48 Wh selama memetakan. Loiter menguras cadangan tanpa kemajuan; lanjut misi membuat operator tak bisa membatalkan.</p></div></section>
 
 <section id="mbse">
+<div class="c">
+ <h2>MBSE itu apa?</h2>
+ <p><b>MBSE</b> adalah singkatan dari <i>Model-Based Systems Engineering</i>, atau rekayasa sistem berbasis model. Sederhananya, MBSE adalah cara merancang sebuah sistem dengan membuat model yang saling terhubung, bukan hanya mengandalkan tulisan atau gambar yang berdiri sendiri.</p>
+ <p>Bayangkan kita sedang merancang sebuah UAV. Kita perlu tahu apa yang harus dicapai, komponen apa yang dibutuhkan, bagaimana komponen saling terhubung, bagaimana UAV bekerja, berapa energi yang digunakan, dan bagaimana membuktikan bahwa rancangan tersebut memenuhi kebutuhan. MBSE menyatukan semua informasi itu dalam satu rangkaian model.</p>
+ <div class="explain-grid">
+  <div class="explain-box"><b>1. Kebutuhan</b>Menentukan target yang harus dipenuhi, misalnya pemetaan 50 menit, massa maksimal 5 kg, dan cadangan energi minimal 24 Wh.</div>
+  <div class="explain-box"><b>2. Struktur</b>Menentukan bagian penyusun UAV, seperti baterai, propulsi, avionik, komunikasi, dan kamera/sensor.</div>
+  <div class="explain-box"><b>3. Perilaku</b>Menjelaskan urutan kerja UAV, mulai dari pemeriksaan sebelum terbang, lepas landas, pemetaan, pulang, hingga mendarat.</div>
+  <div class="explain-box"><b>4. Analisis</b>Menghitung dampak perubahan massa, daya, dan kapasitas baterai terhadap kemampuan misi.</div>
+  <div class="explain-box"><b>5. Verifikasi</b>Memeriksa apakah model dan rancangan memenuhi setiap kebutuhan melalui analisis, simulasi, inspeksi, atau pengujian.</div>
+  <div class="explain-box"><b>6. Keputusan desain</b>Menggunakan hasil analisis untuk memilih rancangan yang paling masuk akal dan mengetahui risiko yang masih tersisa.</div>
+ </div>
+ <p class="hint">Intinya: MBSE membantu memastikan bahwa kebutuhan, komponen, cara kerja, perhitungan, dan pengujian saling cocok. Jika satu komponen diubah, dampaknya terhadap bagian lain dapat ditelusuri lebih awal.</p>
+</div>
+<div class="c"><h2>Bagaimana MBSE diterapkan pada AgroMap?</h2>
+ <p>Dalam proyek ini, model MBSE digunakan untuk menguji apakah UAV sayap tetap AgroMap mampu membawa kamera atau sensor pemetaan, terbang sesuai durasi misi, menjaga cadangan baterai, dan pulang dengan aman ketika energi rendah atau komunikasi terputus.</p>
+ <p><b>Contoh sederhana:</b> ketika sensor tambahan dipasang, massa dan kebutuhan daya meningkat. Model kemudian menunjukkan bahwa perubahan tersebut juga memengaruhi konsumsi energi, lama pemetaan, dan cadangan saat mendarat. Jadi keputusan memasang sensor tidak dilihat sebagai perubahan satu komponen saja.</p>
+</div>
 <div class="c"><h2>Model MBSE AgroMap</h2><p class="section-intro">Ringkasan keterhubungan kebutuhan, struktur, perilaku, simulasi, dan verifikasi sesuai tugas B1–B7.</p>
 <div class="model-grid">
 <div class="model-box"><span class="tagline">B1 · Requirements</span><h3>Kebutuhan sistem</h3><p>R1: pemetaan minimal 50 menit. R2: massa lepas landas maksimal 5,0 kg. R3: sisa energi saat mendarat minimal 24 Wh. R4: ReturnHome aktif pada sisa energi ≤ 48 Wh. R5: kehilangan komunikasi lebih dari 10 detik memicu respons failsafe.</p></div>
@@ -178,6 +237,70 @@ details summary{cursor:pointer;font-weight:600;color:var(--ac)}svg{max-width:100
 <div class="c"><h2>Antarmuka utama sistem (IBD ringkas)</h2><div class="sc"><table><tr><th>Pengirim</th><th>Aliran</th><th>Penerima</th><th>Fungsi</th></tr>
 <tr><td>Baterai + BMS</td><td>Daya listrik</td><td>PDU</td><td>Sumber energi sistem</td></tr><tr><td>PDU</td><td>Daya [W]</td><td>ESC + motor</td><td>Propulsi UAV</td></tr><tr><td>PDU</td><td>Daya [W]</td><td>Flight Controller / avionik</td><td>Komputasi dan kendali</td></tr><tr><td>PDU</td><td>Daya [W]</td><td>Kamera / sensor</td><td>Pengambilan data lahan</td></tr><tr><td>Flight Controller</td><td>Perintah kendali</td><td>ESC + motor</td><td>Pengaturan gerak dan fase terbang</td></tr><tr><td>Radio ↔ GCS</td><td>Data / heartbeat</td><td>Flight Controller</td><td>Pemantauan link dan pemicu R5</td></tr></table></div></div>
 <div class="c"><h2>Catatan batas validitas</h2><ul><li>Model menggunakan daya konstan pada setiap fase dan pendekatan propulsi sebanding dengan massa.</li><li>Pengaruh angin dimodelkan sebagai kenaikan daya propulsi 15% pada fase pemetaan dan kembali.</li><li>Belum memasukkan variasi cuaca, manuver, degradasi komponen, profil ketinggian, maupun data uji aktual.</li><li>Hasil simulasi merupakan bukti analisis awal, bukan bukti bahwa UAV telah aman atau layak terbang.</li></ul></div>
+</section>
+
+
+<section id="kamus">
+ <div class="c">
+  <h2>Kamus istilah AgroMap</h2>
+  <p>Bagian ini menjelaskan istilah teknis dan singkatan yang muncul pada simulator, diagram, serta laporan. Penjelasan dibuat singkat agar pembaca yang belum terbiasa dengan istilah penerbangan dan rekayasa sistem tetap dapat mengikuti pembahasan.</p>
+  <div class="glossary-tools">
+   <input id="glossarySearch" type="search" placeholder="Cari istilah, misalnya BMS, RTH, atau Wh..." aria-label="Cari istilah dalam kamus">
+   <span class="hint" id="glossaryCount">Daftar istilah</span>
+  </div>
+  <div class="glossary-list" id="glossaryList">
+   <div class="glossary-item"><b>MBSE – Model-Based Systems Engineering</b><p>Metode rekayasa sistem yang menggunakan model terhubung untuk menjelaskan kebutuhan, struktur, perilaku, analisis, dan pengujian suatu sistem.</p></div>
+   <div class="glossary-item"><b>UAV – Unmanned Aerial Vehicle</b><p>Pesawat udara tanpa pilot di dalamnya, yang dikendalikan dari jarak jauh atau menjalankan fungsi otomatis.</p></div>
+   <div class="glossary-item"><b>Fixed-wing / sayap tetap</b><p>Jenis pesawat yang menghasilkan gaya angkat dari sayap tetap saat bergerak maju. Berbeda dari multirotor yang mengandalkan baling-baling pengangkat.</p></div>
+   <div class="glossary-item"><b>AgroMap</b><p>Nama konsep UAV dalam proyek ini, yang digunakan untuk memetakan lahan pertanian atau area tertentu.</p></div>
+   <div class="glossary-item"><b>Multispectral sensor / sensor multispektral</b><p>Sensor yang merekam pantulan cahaya pada beberapa rentang warna atau panjang gelombang. Data ini dapat membantu analisis kondisi tanaman dan lahan.</p></div>
+   <div class="glossary-item"><b>Payload / muatan</b><p>Peralatan yang dibawa UAV untuk menjalankan misi, misalnya kamera atau sensor. Muatan menambah massa dan membutuhkan daya listrik.</p></div>
+   <div class="glossary-item"><b>MBSE – Requirement / kebutuhan</b><p>Pernyataan tentang hal yang wajib dipenuhi sistem. Pada proyek ini contohnya durasi pemetaan, batas massa, dan cadangan energi.</p></div>
+   <div class="glossary-item"><b>R1 – R5</b><p>Kode untuk lima kebutuhan utama: R1 durasi pemetaan; R2 batas massa; R3 cadangan energi saat mendarat; R4 batas energi untuk mulai pulang; R5 respons saat komunikasi terputus.</p></div>
+   <div class="glossary-item"><b>D1 – D6 / kebutuhan turunan</b><p>Aturan teknis yang diturunkan dari kebutuhan utama agar kebutuhan tersebut dapat diterapkan dan diperiksa dalam rancangan.</p></div>
+   <div class="glossary-item"><b>BDD – Block Definition Diagram</b><p>Diagram yang menunjukkan bagian atau subsistem penyusun suatu sistem dan hubungan komposisinya. Dalam laporan, BDD memperlihatkan subsistem UAV seperti struktur, propulsi, energi, avionik, komunikasi, dan muatan.</p></div>
+   <div class="glossary-item"><b>IBD – Internal Block Diagram</b><p>Diagram yang menunjukkan hubungan dan aliran di antara bagian-bagian di dalam sistem, misalnya aliran daya dari baterai ke motor dan aliran data ke flight controller.</p></div>
+   <div class="glossary-item"><b>State machine / diagram keadaan</b><p>Diagram yang menunjukkan mode atau keadaan sistem dan kondisi yang menyebabkan perpindahan dari satu keadaan ke keadaan lain.</p></div>
+   <div class="glossary-item"><b>Sequence diagram / diagram urutan</b><p>Diagram yang menunjukkan urutan pesan atau tindakan antarbagian berdasarkan jalannya waktu. Dalam laporan, diagram ini menjelaskan respons UAV saat komunikasi hilang.</p></div>
+   <div class="glossary-item"><b>Subsystem / subsistem</b><p>Bagian yang lebih kecil dari suatu sistem besar dan memiliki fungsi tertentu, misalnya subsistem energi atau komunikasi.</p></div>
+   <div class="glossary-item"><b>Interface / antarmuka</b><p>Titik hubungan antarbagian sistem, tempat daya, data, sinyal, atau perintah berpindah.</p></div>
+   <div class="glossary-item"><b>Traceability / keterlacakan</b><p>Kemampuan menelusuri hubungan kebutuhan dengan komponen, model, hasil simulasi, dan bukti pengujiannya.</p></div>
+   <div class="glossary-item"><b>Digital thread</b><p>Rangkaian informasi yang menghubungkan kebutuhan, rancangan, parameter, simulasi, dan bukti verifikasi sehingga perubahan dapat ditelusuri.</p></div>
+   <div class="glossary-item"><b>Verification / verifikasi</b><p>Pemeriksaan untuk memastikan rancangan atau hasil kerja memenuhi persyaratan yang sudah ditentukan. Contohnya menimbang UAV untuk memeriksa batas massa.</p></div>
+   <div class="glossary-item"><b>Validation / validasi</b><p>Pemeriksaan untuk memastikan sistem yang dibuat benar-benar sesuai dengan kebutuhan penggunaan atau tujuan misi.</p></div>
+   <div class="glossary-item"><b>V&amp;V – Verification and Validation</b><p>Singkatan untuk verifikasi dan validasi, yaitu proses memeriksa kesesuaian rancangan dan kesesuaiannya terhadap kebutuhan penggunaan.</p></div>
+   <div class="glossary-item"><b>Simulation / simulasi</b><p>Perhitungan atau percobaan menggunakan model untuk memperkirakan perilaku sistem sebelum atau tanpa melakukan pengujian fisik penuh.</p></div>
+   <div class="glossary-item"><b>Sensitivity analysis / analisis sensitivitas</b><p>Pengujian dengan mengubah kondisi, misalnya kapasitas baterai turun atau angin bertambah, untuk melihat seberapa besar hasil berubah.</p></div>
+   <div class="glossary-item"><b>Configuration / konfigurasi</b><p>Kombinasi komponen dan nilai parameter yang membentuk satu versi desain, misalnya v1, v2, atau Alt1.</p></div>
+   <div class="glossary-item"><b>Parameter</b><p>Nilai yang digunakan dalam model atau perhitungan, misalnya massa, daya motor, kapasitas baterai, atau lama penerbangan.</p></div>
+   <div class="glossary-item"><b>W – Watt</b><p>Satuan daya listrik. Daya menunjukkan seberapa cepat energi digunakan atau disalurkan.</p></div>
+   <div class="glossary-item"><b>Wh – Watt-hour / watt-jam</b><p>Satuan energi. Contohnya, pemakaian daya 10 W selama 1 jam menggunakan energi 10 Wh.</p></div>
+   <div class="glossary-item"><b>Energi nominal</b><p>Kapasitas energi yang tercantum sebagai nilai acuan baterai. Dalam model, baterai 200 Wh diasumsikan memiliki energi yang dapat digunakan sebesar 160 Wh.</p></div>
+   <div class="glossary-item"><b>Usable energy / energi yang dapat digunakan</b><p>Bagian kapasitas baterai yang diasumsikan boleh digunakan dalam misi. Pada acuan proyek ini nilainya 160 Wh dari 200 Wh nominal.</p></div>
+   <div class="glossary-item"><b>Margin / cadangan</b><p>Selisih antara hasil yang diperoleh dengan batas minimum atau maksimum. Margin kecil berarti rancangan lebih rentan terhadap perubahan kondisi.</p></div>
+   <div class="glossary-item"><b>BMS – Battery Management System</b><p>Sistem pengelola baterai yang memantau kondisi baterai dan menyediakan informasi seperti sisa energi.</p></div>
+   <div class="glossary-item"><b>PDU – Power Distribution Unit</b><p>Unit distribusi daya yang membagikan energi listrik dari sumber ke berbagai perangkat.</p></div>
+   <div class="glossary-item"><b>FC – Flight Controller</b><p>Komputer kendali penerbangan yang memproses informasi dan mengatur perilaku UAV.</p></div>
+   <div class="glossary-item"><b>ESC – Electronic Speed Controller</b><p>Pengendali elektronik yang mengatur kerja motor listrik berdasarkan perintah kendali.</p></div>
+   <div class="glossary-item"><b>GCS – Ground Control Station</b><p>Stasiun kendali di darat yang digunakan operator untuk memantau dan berkomunikasi dengan UAV.</p></div>
+   <div class="glossary-item"><b>Heartbeat</b><p>Sinyal atau pesan berkala yang menunjukkan bahwa hubungan komunikasi antarperangkat masih aktif.</p></div>
+   <div class="glossary-item"><b>Link / communication link</b><p>Jalur komunikasi antara UAV dan stasiun kendali di darat.</p></div>
+   <div class="glossary-item"><b>Failsafe</b><p>Respons otomatis yang dirancang untuk mengurangi risiko ketika terjadi kondisi tidak normal, misalnya komunikasi terputus.</p></div>
+   <div class="glossary-item"><b>RTH – Return to Home</b><p>Fungsi pulang otomatis yang mengarahkan UAV kembali ke titik awal atau titik rumah yang telah ditentukan.</p></div>
+   <div class="glossary-item"><b>ReturnHome</b><p>Nama keadaan atau fase ketika UAV menjalankan perjalanan kembali ke titik awal.</p></div>
+   <div class="glossary-item"><b>Takeoff</b><p>Fase lepas landas, yaitu saat UAV mulai meninggalkan permukaan dan naik ke udara.</p></div>
+   <div class="glossary-item"><b>Mapping</b><p>Fase penerbangan ketika UAV mengikuti jalur untuk merekam data lahan menggunakan kamera atau sensor.</p></div>
+   <div class="glossary-item"><b>Landing</b><p>Fase pendaratan, yaitu saat UAV kembali ke permukaan dan mengakhiri penerbangan.</p></div>
+   <div class="glossary-item"><b>Sortie</b><p>Satu rangkaian misi penerbangan, dari persiapan dan lepas landas hingga kembali dan mendarat.</p></div>
+   <div class="glossary-item"><b>Propulsi</b><p>Sistem penggerak yang menghasilkan gaya dorong, terutama motor dan baling-baling pada UAV.</p></div>
+   <div class="glossary-item"><b>Avionik</b><p>Perangkat elektronik pada pesawat yang mendukung kendali, navigasi, komunikasi, dan pemantauan.</p></div>
+   <div class="glossary-item"><b>Loiter</b><p>Mode terbang berputar atau bertahan di area tertentu sambil menunggu instruksi atau kondisi berubah.</p></div>
+   <div class="glossary-item"><b>HIL – Hardware-in-the-Loop</b><p>Metode pengujian yang menghubungkan perangkat keras nyata dengan simulasi untuk menguji respons sistem.</p></div>
+   <div class="glossary-item"><b>SIL – Software-in-the-Loop</b><p>Pengujian perangkat lunak kendali menggunakan lingkungan simulasi sebelum diuji pada perangkat keras atau pesawat.</p></div>
+   <div class="glossary-item"><b>Alt1, Alt1b, Alt2</b><p>Nama alternatif rancangan yang dibandingkan dalam laporan. Alt1 mengganti kamera optik dengan sensor multispektral; Alt1b mengubah ambang R4; Alt2 menggunakan baterai lebih besar.</p></div>
+ </div>
+ <p class="hint" id="glossaryEmpty" hidden>Tidak ada istilah yang cocok. Coba kata kunci lain.</p>
+ </div>
 </section>
 
 <section id="lap">
@@ -368,6 +491,25 @@ R5:"Model perilaku: kehilangan komunikasi lebih dari 10 detik memicu Failsafe/RT
 };
 function showTrace(){const k=$("tracePick").value;$("traceDetail").innerHTML="<b>"+k+"</b> — "+TRACE[k]}
 $("tracePick").addEventListener("change",showTrace);showTrace();
+
+const glossarySearch=$("glossarySearch");
+if(glossarySearch){
+ const glossaryItems=[...document.querySelectorAll(".glossary-item")];
+ const filterGlossary=()=>{
+  const q=glossarySearch.value.trim().toLocaleLowerCase("id");
+  let shown=0;
+  glossaryItems.forEach(item=>{
+   const match=item.textContent.toLocaleLowerCase("id").includes(q);
+   item.hidden=!match;
+   if(match)shown++;
+  });
+  $("glossaryCount").textContent=shown+" dari "+glossaryItems.length+" istilah";
+  $("glossaryEmpty").hidden=shown!==0;
+ };
+ glossarySearch.addEventListener("input",filterGlossary);
+ filterGlossary();
+}
+
 $("printPage").addEventListener("click",()=>window.print());
 $("resetAll").addEventListener("click",()=>{stop();K="v1";S={...PR.v1};$("wind").checked=false;$("aged").checked=false;$("r4").checked=true;syncUI();run()});
 syncUI();run();
