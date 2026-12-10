@@ -55,10 +55,24 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px
 .p{display:inline-block;padding:1px 10px;border-radius:99px;font-weight:700;font-size:12px}.p.ok{background:var(--okb);color:var(--ok)}.p.bad{background:var(--badb);color:var(--bad)}.p.wn{background:var(--wnb);color:var(--wn)}
 .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 details summary{cursor:pointer;font-weight:600;color:var(--ac)}svg{max-width:100%;height:auto;display:block}svg text{fill:currentColor;font-family:system-ui,Arial,sans-serif}.sc{overflow:auto}
+
+.hero{background:#10243b url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAwIDYwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMTAxZTMyIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiMyNDNhNTIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2MzNkNTUiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibCIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZDllOGYyIiBzdG9wLW9wYWNpdHk9Ii4yMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MTExZiIgc3RvcC1vcGFjaXR5PSIuMDUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjE2MDAiIGhlaWdodD0iNjAwIiBmaWxsPSJ1cmwoI2cpIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q2ZTVmMSIgc3Ryb2tlLW9wYWNpdHk9Ii4xNiIgc3Ryb2tlLXdpZHRoPSIzIj4KPHBhdGggZD0iTTAgOTBIMTYwME0wIDE4MEgxNjAwTTAgMjcwSDE2MDBNMCAzNjBIMTYwME0wIDQ1MEgxNjAwIi8+CjxwYXRoIGQ9Ik0xNjAgMFY2MDBNMzYwIDBWNjAwTTU2MCAwVjYwME03NjAgMFY2MDBNOTYwIDBWNjAwTTExNjAgMFY2MDBNMTM2MCAwVjYwMCIvPgo8cGF0aCBkPSJNMCAwTDgwMCA2MDBNMTYwMCAwTDgwMCA2MDAiLz4KPC9nPgo8ZyBmaWxsPSIjMDcxNDIxIiBmaWxsLW9wYWNpdHk9Ii42MiI+PHBhdGggZD0iTTAgNDYwTDI0MCAzMjBMNDQwIDM1MEw2MTAgMjEwTDgxMCAzMzBMMTAxMCAyNTBMMTIyMCAzNTBMMTQ1MCAyNjBMMTYwMCAzNTBWNjAwSDBaIi8+PC9nPgo8ZyBmaWxsPSJ1cmwoI2wpIiBzdHJva2U9IiNkOWU4ZjQiIHN0cm9rZS1vcGFjaXR5PSIuNDIiIHN0cm9rZS13aWR0aD0iNSI+CjxwYXRoIGQ9Ik01MDAgMzA1TDY2MCAyODBMNzU1IDE1NUw4MjAgMTQ1TDg3NSAyODBMMTA4MCAzMTVMODg1IDM1MEw4MjAgMzI1TDc1MCAzNjBMNjYwIDM0MFoiLz4KPHBhdGggZD0iTTc2NSAxNTBMNzkwIDY1TDgzMCA2NUw4NTAgMTUyWiIvPgo8cGF0aCBkPSJNODEwIDMyNUw3OTAgNDMwTDgzMCA0MzBMODM1IDMyNloiLz4KPC9nPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNjN2Q5ZTgiIHN0cm9rZS1vcGFjaXR5PSIuMzIiIHN0cm9rZS13aWR0aD0iNSI+PHBhdGggZD0iTTgwIDU0MFYxOTBMMjUwIDcwTDQyMCAxOTBWNTQwTTExODAgNTQwVjE3MEwxMzkwIDQwTDE1ODAgMTcwVjU0MCIvPjxwYXRoIGQ9Ik0yNTAgNzBWNTQwTTEzOTAgNDBWNTQwIi8+PC9nPgo8ZyBmaWxsPSIjYThkOGU4IiBmaWxsLW9wYWNpdHk9Ii42NSI+PGNpcmNsZSBjeD0iMTI2MCIgY3k9IjEyMCIgcj0iNSIvPjxjaXJjbGUgY3g9IjEzMjAiIGN5PSIxNjUiIHI9IjMiLz48Y2lyY2xlIGN4PSIxMTgwIiBjeT0iMjA1IiByPSI0Ii8+PC9nPgo8L3N2Zz4=") center 48%/cover no-repeat;padding:34px 0 32px;}
+.hero:before{background:linear-gradient(90deg,rgba(5,16,31,.94) 0%,rgba(8,25,43,.76) 52%,rgba(54,29,49,.62) 100%);}
+.hero .w{min-height:260px;}
+.hero h1{font-size:clamp(32px,4.4vw,50px);letter-spacing:.01em;text-transform:uppercase;}
+.hero .t{letter-spacing:.18em;}
+.hero-art{max-height:235px;opacity:.95;}
+.hero-meta span{backdrop-filter:blur(5px);}
+@media(max-width:680px){.hero{padding:24px 0 22px}.hero .w{min-height:0}}
+/* Laporan ringkas */
+#lap .c p{max-width:980px}
+#lap .model-box{min-height:120px}
+#lap .steps span{font-size:12px}
+#lap ol{padding-left:22px}#lap ol li{margin:7px 0}
 </style></head><body>
 <div class="hero"><div class="w">
 <div><div class="t">TD25602 · Advanced Aerospace Systems Engineering</div><h1>AgroMap Simulator</h1>
-<p>Digital model untuk mengevaluasi energi UAV pemetaan lahan, dampak sensor multispektral, dan keputusan desain berbasis kebutuhan sistem.</p>
+<p>Model terintegrasi UAV pemetaan lahan untuk memahami kebutuhan sistem, konsumsi energi, pilihan desain, dan keselamatan misi.</p>
 <div class="hero-meta"><span>MBSE · Topik B</span><span>UAV Fixed-Wing</span><span>Energy & Design Analysis</span></div>
 <div class="author-line"><span>Disusun oleh</span><b>Yohanes Agung Prasetya Putra, S.T.</b><span class="nim">NIM: 25224182</span></div></div>
 <svg class="hero-art" viewBox="0 0 560 250" role="img" aria-label="Ilustrasi UAV fixed-wing untuk pemetaan udara dengan jalur terbang dan grid pemetaan">
@@ -93,7 +107,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--ac)}svg{max-width:100
 <g stroke="#8ce3f1" stroke-width="1.5" fill="none" opacity=".85"><path d="M38 75H108V91"/><path d="M435 78H506V95"/><circle cx="108" cy="91" r="3" fill="#8ce3f1"/><circle cx="435" cy="78" r="3" fill="#8ce3f1"/></g>
 </svg>
 </div></div>
-<nav><div class="w"><button class="on" data-t="sim">Simulator</button><button data-t="bnd">Bandingkan desain</button><button data-t="dia">Diagram</button><button data-t="mbse">Model MBSE</button><button data-t="bnt">Bantuan</button></div></nav>
+<nav><div class="w"><button class="on" data-t="sim">Simulator</button><button data-t="bnd">Bandingkan desain</button><button data-t="dia">Diagram</button><button data-t="mbse">Model MBSE</button><button data-t="lap">Laporan &amp; Analisis</button><button data-t="bnt">Bantuan</button></div></nav>
 <main class="w">
 <div class="top-actions"><button class="btn g" id="resetAll" type="button">↺ Reset simulasi</button><button class="btn g" id="printPage" type="button">▤ Cetak / PDF</button></div>
 
@@ -165,13 +179,123 @@ details summary{cursor:pointer;font-weight:600;color:var(--ac)}svg{max-width:100
 <tr><td>Baterai + BMS</td><td>Daya listrik</td><td>PDU</td><td>Sumber energi sistem</td></tr><tr><td>PDU</td><td>Daya [W]</td><td>ESC + motor</td><td>Propulsi UAV</td></tr><tr><td>PDU</td><td>Daya [W]</td><td>Flight Controller / avionik</td><td>Komputasi dan kendali</td></tr><tr><td>PDU</td><td>Daya [W]</td><td>Kamera / sensor</td><td>Pengambilan data lahan</td></tr><tr><td>Flight Controller</td><td>Perintah kendali</td><td>ESC + motor</td><td>Pengaturan gerak dan fase terbang</td></tr><tr><td>Radio ↔ GCS</td><td>Data / heartbeat</td><td>Flight Controller</td><td>Pemantauan link dan pemicu R5</td></tr></table></div></div>
 <div class="c"><h2>Catatan batas validitas</h2><ul><li>Model menggunakan daya konstan pada setiap fase dan pendekatan propulsi sebanding dengan massa.</li><li>Pengaruh angin dimodelkan sebagai kenaikan daya propulsi 15% pada fase pemetaan dan kembali.</li><li>Belum memasukkan variasi cuaca, manuver, degradasi komponen, profil ketinggian, maupun data uji aktual.</li><li>Hasil simulasi merupakan bukti analisis awal, bukan bukti bahwa UAV telah aman atau layak terbang.</li></ul></div>
 </section>
+
+<section id="lap">
+ <div class="c">
+  <h2>Gambaran singkat proyek AgroMap</h2>
+  <p>AgroMap adalah konsep UAV sayap tetap untuk memetakan lahan menggunakan kamera atau sensor multispektral. Model MBSE dipakai untuk memastikan kebutuhan, komponen, cara kerja, dan kebutuhan energi saling sesuai sebelum desain dipilih.</p>
+  <div class="tiles">
+   <div class="t"><small>Energi baterai yang dapat digunakan</small><div class="n">160 Wh</div><small>200 Wh nominal × 80%</small></div>
+   <div class="t"><small>Target awal pemetaan (R1)</small><div class="n">50 menit</div><small>Dalam satu sortie / penerbangan</small></div>
+   <div class="t"><small>Batas massa lepas landas (R2)</small><div class="n">5,0 kg</div><small>Batas desain yang ditetapkan</small></div>
+   <div class="t"><small>Cadangan minimum mendarat (R3)</small><div class="n">24 Wh</div><small>15% dari 160 Wh</small></div>
+  </div>
+  <p class="hint">Ringkasan berdasarkan laporan Miniproject MBSE TD25602, Topik B (AgroMap), 9 Desember 2026.</p>
+ </div>
+ <div class="c">
+  <h2>1. Apa yang harus dipenuhi UAV?</h2>
+  <p>Persyaratan utama proyek diringkas menjadi lima aturan. R1–R4 berkaitan dengan durasi, massa, energi, dan keputusan pulang. R5 mengatur keselamatan ketika komunikasi terputus.</p>
+  <div class="sc"><table>
+   <tr><th>ID</th><th>Persyaratan</th><th>Penjelasan sederhana</th></tr>
+   <tr><td>R1</td><td>Pemetaan ≥ 50 menit</td><td>UAV diharapkan mampu memetakan selama minimal 50 menit.</td></tr>
+   <tr><td>R2</td><td>Massa ≤ 5,0 kg</td><td>Berat total saat lepas landas tidak boleh lebih dari 5 kg.</td></tr>
+   <tr><td>R3</td><td>Sisa energi ≥ 24 Wh</td><td>Baterai harus menyisakan minimal 15% dari 160 Wh ketika mendarat.</td></tr>
+   <tr><td>R4</td><td>Return Home pada ≤ 48 Wh</td><td>Jika energi tersisa mencapai 30%, sistem menghentikan pemetaan dan memerintahkan UAV pulang.</td></tr>
+   <tr><td>R5</td><td>Link hilang &gt; 10 detik</td><td>Jika komunikasi terputus lebih dari 10 detik, sistem masuk ke mode failsafe dan pulang otomatis.</td></tr>
+  </table></div>
+ </div>
+ <div class="c">
+  <h2>2. Bagaimana sistem UAV tersusun?</h2>
+  <p>UAV dibagi menjadi enam subsistem. Setiap bagian punya fungsi yang saling mendukung.</p>
+  <div class="model-grid">
+   <div class="model-box"><h3>Struktur pesawat</h3><p>Menopang seluruh komponen dan menjadi rangka utama UAV.</p></div>
+   <div class="model-box"><h3>Propulsi</h3><p>Motor dan ESC menghasilkan tenaga untuk lepas landas, terbang, dan mendarat.</p></div>
+   <div class="model-box"><h3>Sistem energi</h3><p>Baterai dan PDU menyediakan serta membagikan daya listrik.</p></div>
+   <div class="model-box"><h3>Avionik</h3><p>Flight controller mengatur perilaku dan keputusan otomatis UAV.</p></div>
+   <div class="model-box"><h3>Komunikasi</h3><p>Radio menghubungkan UAV dengan Ground Control Station (GCS).</p></div>
+   <div class="model-box"><h3>Muatan / payload</h3><p>Kamera atau sensor multispektral mengambil data lahan saat fase pemetaan.</p></div>
+  </div>
+  <p class="hint">Dalam laporan, baterai menyalurkan daya melalui PDU. Flight controller menerima informasi sisa energi dari BMS untuk menjalankan aturan R4, sedangkan heartbeat radio digunakan untuk mendeteksi gangguan komunikasi pada R5.</p>
+ </div>
+ <div class="c">
+  <h2>3. Bagaimana UAV menjalankan misi?</h2>
+  <div class="steps"><span><b>1</b>Pre-flight check</span><span><b>2</b>Takeoff · 3 mnt</span><span><b>3</b>Mapping · target 50 mnt</span><span><b>4</b>Return home · 7 mnt</span><span><b>5</b>Landing · 3 mnt</span></div>
+  <p>Flight controller memantau sisa baterai. Ketika energi mencapai 48 Wh atau rute selesai, UAV berpindah dari Mapping ke Return Home. Jika komunikasi hilang lebih dari 10 detik, UAV masuk Failsafe dan melakukan Return to Home (RTH).</p>
+  <p><b>Keputusan saat komunikasi hilang:</b> laporan memilih RTH otonom. Meneruskan misi atau menunggu (loiter) ditolak karena operator kehilangan kendali langsung dan energi akan terus terpakai. Pendaratan segera hanya dipertimbangkan bila energi sudah kritis.</p>
+ </div>
+ <div class="c">
+  <h2>4. Hasil simulasi desain v1 dan v2</h2>
+  <p>Simulasi menghitung pemakaian energi setiap fase dengan rumus sederhana: <b>Energi (Wh) = Daya (W) × Waktu (menit) ÷ 60</b>.</p>
+  <div class="sc"><table>
+   <tr><th>Parameter</th><th>v1 · desain awal</th><th>v2 · sensor ditambahkan</th></tr>
+   <tr><td>Massa lepas landas</td><td>4,6 kg</td><td>5,2 kg</td></tr>
+   <tr><td>Daya muatan saat mapping</td><td>10 W</td><td>24 W</td></tr>
+   <tr><td>Energi terpakai profil penuh</td><td>128,08 Wh</td><td>153,32 Wh</td></tr>
+   <tr><td>Sisa baterai saat mendarat (profil penuh)</td><td>31,92 Wh (19,95%)</td><td>6,68 Wh (4,18%)</td></tr>
+   <tr><td>Durasi mapping dengan R4 aktif</td><td>50 menit</td><td>41 menit</td></tr>
+   <tr><td>Hasil utama</td><td><span class="p ok">R1–R4 lulus</span><br><small>Namun margin R4 hanya 0,42 Wh.</small></td><td><span class="p bad">R2 dan R1 gagal</span><br><small>Profil penuh juga gagal R3.</small></td></tr>
+  </table></div>
+  <p>Kesimpulannya, v1 memenuhi target pada kondisi nominal, tetapi sangat tipis marginnya. v2 terlalu berat dan menggunakan energi lebih besar. Jika R4 diaktifkan, pemetaan v2 harus berhenti pada sekitar 41 menit agar cadangan energi tetap aman.</p>
+ </div>
+ <div class="c">
+  <h2>5. Alternatif desain yang dibandingkan</h2>
+  <div class="sc"><table>
+   <tr><th>Konfigurasi</th><th>Perubahan utama</th><th>Massa</th><th>Mapping</th><th>Sisa saat mendarat</th><th>Kesimpulan</th></tr>
+   <tr><td>Alt1</td><td>Sensor multispektral menggantikan kamera optik</td><td>5,00 kg</td><td>45 mnt</td><td>30,11 Wh (18,82%)</td><td><span class="p ok">R2, R3, R4 lulus</span><br><small>R1 awal 50 menit belum terpenuhi.</small></td></tr>
+   <tr><td>Alt1b</td><td>Alt1, tetapi ambang R4 diturunkan</td><td>5,00 kg</td><td>47 mnt</td><td>25,88 Wh (16,18%)</td><td><span class="p wn">Margin R3 menipis</span><br><small>R3 gagal pada skenario angin +15%.</small></td></tr>
+   <tr><td>Alt2</td><td>Baterai nominal dinaikkan menjadi 240 Wh</td><td>5,42 kg</td><td>50 mnt</td><td>33,66 Wh (21,04%)</td><td><span class="p bad">R2 gagal</span><br><small>Terlalu berat dan sensitif terhadap gangguan.</small></td></tr>
+  </table></div>
+  <p><b>Alternatif yang direkomendasikan laporan adalah Alt1.</b> Sensor multispektral dipakai sebagai satu-satunya muatan sehingga kamera optik 0,2 kg dilepas. Massa menjadi tepat 5,0 kg dan daya muatan menjadi 14 W. Konsekuensinya, target R1 perlu disesuaikan.</p>
+ </div>
+ <div class="c">
+  <h2>6. Apa yang terjadi saat kondisi memburuk?</h2>
+  <p>Analisis sensitivitas menguji baterai yang hanya menyediakan 144 Wh (90% dari kapasitas usable acuan) dan angin hadap yang menaikkan daya propulsi 15% pada fase Mapping dan Return.</p>
+  <div class="sc"><table>
+   <tr><th>Konfigurasi</th><th>Normal</th><th>Baterai 90%</th><th>Angin +15%</th><th>Gabungan</th></tr>
+   <tr><td>v1</td><td>50 mnt · 19,9%</td><td>42 mnt · 19,5%</td><td>45 mnt · 18,6%</td><td>38 mnt · 18,0%</td></tr>
+   <tr><td>v2</td><td>41 mnt · 17,4%</td><td>34 mnt · 17,6%</td><td>37 mnt · 16,2%</td><td>31 mnt · 16,0%</td></tr>
+   <tr><td>Alt1</td><td>45 mnt · 18,8%</td><td>38 mnt · 18,1%</td><td>41 mnt · 16,8%</td><td>34 mnt · 17,1%</td></tr>
+   <tr><td>Alt1b</td><td>47 mnt · 16,2%</td><td>40 mnt · 15,4%</td><td>43 mnt · 13,8%</td><td>36 mnt · 14,1%</td></tr>
+   <tr><td>Alt2</td><td>50 mnt · 21,0%</td><td>44 mnt · 18,1%</td><td>47 mnt · 16,6%</td><td>40 mnt · 16,4%</td></tr>
+  </table></div>
+  <p>Angka menunjukkan durasi pemetaan dan sisa baterai saat mendarat. Hasilnya, target 50 menit tidak selalu tercapai saat baterai menurun atau ada angin. Alt1 tetap menjaga R3 pada seluruh skenario yang diuji, dengan sisa minimum 16,8% pada salah satu skenario gangguan tunggal.</p>
+ </div>
+ <div class="c">
+  <h2>7. Batas model dan rencana pengujian</h2>
+  <p>Simulasi ini merupakan model awal, bukan bukti bahwa UAV sudah aman atau siap diterbangkan. Laporan mencatat beberapa batasan: daya dianggap konstan pada setiap fase, hubungan daya propulsi dengan massa disederhanakan, efek suhu dan laju-C baterai belum dimodelkan secara penuh, dan angin dianggap seragam. Langkah simulasi satu menit juga dapat membuat pemicu R4 terlambat sampai sekitar satu menit.</p>
+  <p>Karena itu laporan mengusulkan enam pengujian sebelum keputusan desain dianggap tervalidasi:</p>
+  <ol>
+   <li><b>T1 – Penimbangan:</b> pastikan massa konfigurasi tidak lebih dari 5,0 kg.</li>
+   <li><b>T2 – Uji bangku daya:</b> bandingkan daya propulsi dan muatan hasil ukur dengan model; selisih maksimal 5% per fase.</li>
+   <li><b>T3 – Uji terbang:</b> ukur arus, tegangan, energi tiap fase, dan pastikan sisa mendarat minimal 24 Wh.</li>
+   <li><b>T4 – Uji baterai:</b> periksa energi usable pada beberapa suhu serta kondisi baterai baru dan lama.</li>
+   <li><b>T5 – Uji SIL/HIL:</b> pastikan Return Home bekerja setelah ambang 48 Wh terdeteksi.</li>
+   <li><b>T6 – Uji kehilangan komunikasi:</b> pastikan failsafe aktif sesuai waktu dan UAV berhasil pulang serta mendarat.</li>
+  </ol>
+  <p class="hint">Catatan laporan: uji T6 belum dilakukan; kelayakan R5 masih berupa hasil analisis dan perlu dibuktikan melalui pengujian.</p>
+ </div>
+ <div class="c">
+  <h2>8. Rekomendasi akhir</h2>
+  <p>Rekomendasi laporan adalah menggunakan <b>Alt1</b>, yaitu sensor multispektral menggantikan kamera optik. Batas massa 5,0 kg dan ambang R4 sebesar 48 Wh dipertahankan. Agar desain realistis, target pemetaan R1 diusulkan menjadi:</p>
+  <div class="tiles">
+   <div class="t ok"><small>Target nominal per sortie</small><div class="n">≥ 45 menit</div><small>Dengan kondisi baterai 160 Wh dan tanpa angin tambahan.</small></div>
+   <div class="t"><small>Target pada skenario terburuk yang diuji</small><div class="n">≥ 34 menit</div><small>Baterai 90% dan angin hadap +15% secara bersamaan.</small></div>
+  </div>
+  <p>Alt1 dipilih karena memenuhi R2, R3, dan R4 pada hasil analisis, serta lebih ringan dibanding Alt2. Namun, massa Alt1 tepat 5,0 kg sehingga tidak memiliki margin massa. Laporan juga menegaskan bahwa massa kamera dan daya sensor masih berupa asumsi, sehingga hasilnya harus dikonfirmasi melalui pengukuran dan uji terbang.</p>
+ </div>
+ <div class="c">
+  <h2>Inti pembelajaran dari proyek</h2>
+  <p>Melalui MBSE, keputusan desain tidak hanya melihat apakah sensor dapat dipasang atau apakah baterai terlihat cukup besar. Setiap perubahan komponen memengaruhi massa, daya, energi, durasi misi, dan keselamatan. Karena itu, kebutuhan harus dihubungkan dengan struktur sistem, perilaku operasi, simulasi, serta rencana verifikasi. Inilah manfaat utama pendekatan MBSE: masalah dapat ditemukan sejak tahap perancangan, sebelum komponen dibeli dan diuji di lapangan.</p>
+ </div>
+</section>
+
 <section id="bnt"><div class="c"><h2>Apa ini?</h2><p>Drone AgroMap terbang 63 menit: naik (3), memetakan (50), pulang (7), mendarat (3). Baterainya punya <b>160 Wh</b> yang boleh dipakai. Simulator ini menjawab: <b>apakah baterai cukup, dan apa yang berubah bila drone diberi sensor tambahan (v2)?</b></p>
 <p class="hint">Rumus inti: Energi [Wh] = Daya [W] × Waktu [menit] / 60.</p></div>
 <div class="c"><h2>Arti kebutuhan</h2><table><tr><th>ID</th><th>Isi</th><th>Artinya</th></tr><tr><td>R1</td><td>Memetakan ≥ 50 menit</td><td>Waktu pemetaan cukup panjang</td></tr><tr><td>R2</td><td>Massa ≤ 5,0 kg</td><td>Tidak boleh melewati batas berat</td></tr><tr><td>R3</td><td>Sisa saat mendarat ≥ 24 Wh</td><td>Cadangan 15% dari 160 Wh</td></tr><tr><td>R4</td><td>Sisa ≤ 48 Wh → pulang</td><td>Ambang 30% dari 160 Wh; pemetaan dihentikan</td></tr><tr><td>R5</td><td>Link hilang &gt; 10 s</td><td>Pulang otomatis (lihat tab Diagram)</td></tr></table></div>
 <div class="c"><h2>Desain yang tersedia</h2><ul><li><b>v1</b>: desain awal, 4,6 kg, kamera 10 W.</li><li><b>v2</b>: tambah sensor multispektral, 5,2 kg, muatan 24 W.</li><li><b>Alt1</b>: sensor menggantikan kamera, 5,0 kg, muatan 14 W.</li><li><b>Alt1b</b>: Alt1 dengan ambang pulang diturunkan.</li><li><b>Alt2</b>: baterai 240 Wh (massa naik).</li></ul>
 <p class="hint">Asumsi: daya propulsi sebanding dengan massa (soal), daya konstan tiap fase, muatan hanya aktif saat memetakan, persentase R3/R4 dihitung terhadap 160 Wh tetap, waktu pulang selalu 7 menit, langkah simulasi 1 menit. Ini hasil model, bukan bukti performa terbang.</p></div></section>
 </main>
-<footer><div class="w">AgroMap Simulator · Miniproject MBSE TD25602 · Model analisis konseptual untuk pembelajaran.</div></footer>
+<footer><div class="w">AgroMap Simulator · Miniproject MBSE TD25602 · Model analisis konseptual untuk pembelajaran · Ringkasan laporan MBSE tersedia pada tab Laporan & Analisis.</div></footer>
 <script>
 const M=[{n:"Takeoff",d:3,p:300,pay:0,w:0},{n:"Mapping",d:50,p:90,pay:1,w:1},{n:"Return",d:7,p:90,pay:0,w:1},{n:"Landing",d:3,p:70,pay:0,w:0}];
 const BASE=4.6,REF=160,R1M=50,R2M=5.0,R3F=.15,R4F=.30;
