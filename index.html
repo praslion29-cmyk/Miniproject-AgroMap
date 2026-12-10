@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgroMap Simulator (Miniproject MBSE, Topik B)</title>
+<style>
+:root{--bg:#eef2f8;--cd:#fff;--tx:#17212f;--mu:#62707f;--bd:#e1e7ef;--ac:#2563eb;--ac2:#1e3a8a;--ok:#16a34a;--okb:#dcfce7;--bad:#dc2626;--badb:#fee2e2;--wn:#d97706;--wnb:#fef3c7;--sh:0 2px 10px rgba(20,40,80,.07)}
+@media(prefers-color-scheme:dark){:root{--bg:#0e131a;--cd:#171f2a;--tx:#e8edf4;--mu:#9aa7b7;--bd:#263241;--ac:#6ea0ff;--ac2:#10234d;--okb:#12351d;--badb:#3d1717;--wnb:#40330f;--sh:none}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.w{max-width:1120px;margin:0 auto;padding:0 14px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#102b35 0%,#145b50 48%,#237c68 100%);color:#fff;padding:30px 0 28px}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 72% 18%,rgba(191,255,196,.24),transparent 24%),linear-gradient(90deg,rgba(5,28,35,.18),transparent 70%)}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:18px}
+.hero .t{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.82;font-weight:700}
+.hero h1{margin:4px 0 7px;font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.03em}
+.hero p{margin:0;opacity:.92;max-width:600px;font-size:15px}
+.hero-art{width:100%;max-height:210px;filter:drop-shadow(0 18px 25px rgba(0,0,0,.2))}
+.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.hero-meta span{font-size:11px;padding:5px 10px;border:1px solid rgba(255,255,255,.28);border-radius:99px;background:rgba(255,255,255,.1)}
+.author-line{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#e6f4fb}.author-line>span:first-child{opacity:.72}.author-line b{font-weight:750;color:#fff}.author-line .nim{padding:4px 9px;border-radius:7px;background:rgba(125,210,231,.14);border:1px solid rgba(160,225,242,.28);letter-spacing:.04em}
+@media(max-width:680px){.hero .w{grid-template-columns:1fr}.hero-art{max-height:145px;max-width:420px;margin:auto}.hero{padding:24px 0 20px}}
+nav{position:sticky;top:0;z-index:9;background:var(--cd);box-shadow:var(--sh)}nav .w{display:flex;gap:4px;overflow-x:auto}
+nav button{border:0;background:none;color:var(--mu);padding:13px 14px;font:600 14px inherit;font-family:inherit;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button.on{color:var(--ac);border-color:var(--ac)}
+nav button:hover{background:var(--bg);color:var(--ac)}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;justify-content:flex-end}
+.top-actions .btn{padding:8px 13px}
+.section-intro{color:var(--mu);font-size:13px;margin:-3px 0 12px}
+.kpi-note{font-size:12px;color:var(--mu);margin-top:6px}
+.model-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.model-box{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.model-box h3{margin:0 0 6px;color:var(--ac)}
+.tagline{display:inline-block;border-radius:99px;padding:3px 8px;font-size:11px;font-weight:700;background:var(--ac2);color:#fff}
+footer{border-top:1px solid var(--bd);padding:18px 0 26px;color:var(--mu);font-size:12px}
+@media print{nav,.top-actions,#play,#sc{display:none!important}.hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}section{display:block!important;break-inside:avoid}.c{box-shadow:none}}
+section{display:none;padding:16px 0 40px}section.on{display:block}
+.c{background:var(--cd);border-radius:16px;box-shadow:var(--sh);border:1px solid var(--bd);padding:15px 16px;margin-bottom:14px}
+h2{font-size:15px;margin:0 0 9px}h3{font-size:14px;margin:12px 0 4px}.hint,small{color:var(--mu);font-size:12.5px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.steps span{background:var(--cd);border:1px solid var(--bd);border-radius:99px;padding:5px 13px;font-size:13px}.steps b{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:var(--ac);color:#fff;margin-right:6px;font-size:12px}
+.lay{display:grid;grid-template-columns:330px 1fr;gap:14px;align-items:start}@media(max-width:860px){.lay{grid-template-columns:1fr}}
+.chips{display:grid;gap:7px}.chip{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid transparent;border-radius:12px;padding:8px 11px;cursor:pointer;font:inherit;color:var(--tx)}
+.chip b{display:block;font-size:14px}.chip small{display:block}.chip.on{border-color:var(--ac);background:var(--cd);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.sw{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--bd);cursor:pointer}.sw:first-of-type{border:0}
+.sw input{position:absolute;opacity:0}.tg{flex:none;width:40px;height:23px;border-radius:99px;background:#b6c0cd;position:relative;margin-top:2px;transition:.2s}
+.tg:after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+.tg{background:var(--ac)}.sw input:checked+.tg:after{left:20px}.sw b{display:block;font-size:14px}
+.sl{margin:9px 0}.sl div{display:flex;justify-content:space-between;font-size:13px}.sl input{width:100%;accent-color:var(--ac)}
+.vd{border-radius:16px;padding:14px 17px;display:flex;gap:13px;align-items:center;margin-bottom:14px}.vd .i{font-size:34px}.vd b{font-size:18px;display:block}.vd.ok{background:var(--okb)}.vd.bad{background:var(--badb)}.vd.wn{background:var(--wnb)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.t{background:var(--cd);border:1px solid var(--bd);border-left:6px solid var(--mu);border-radius:14px;padding:10px 12px;box-shadow:var(--sh)}.t.ok{border-left-color:var(--ok)}.t.bad{border-left-color:var(--bad)}.t.wn{border-left-color:var(--wn)}
+.t small{display:block}.t .n{font-size:24px;font-weight:700;line-height:1.2}.t .s{font-size:12px;font-weight:700}.t.ok .s{color:var(--ok)}.t.bad .s{color:var(--bad)}.t.wn .s{color:var(--wn)}
+.why li{margin:3px 0}.bar{height:14px;border-radius:99px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;border-radius:99px}
+.ctl{display:flex;gap:10px;align-items:center;margin:6px 0}.ctl input{flex:1;accent-color:var(--ac)}
+.btn{border:0;background:var(--ac);color:#fff;border-radius:99px;padding:7px 16px;font:600 13px inherit;font-family:inherit;cursor:pointer}.btn.g{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
+.ro{background:var(--bg);border-radius:10px;padding:7px 11px;font-size:13.5px;margin:4px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:right}th{color:var(--mu);font-weight:600}td:first-child,th:first-child{text-align:left}
+.p{display:inline-block;padding:1px 10px;border-radius:99px;font-weight:700;font-size:12px}.p.ok{background:var(--okb);color:var(--ok)}.p.bad{background:var(--badb);color:var(--bad)}.p.wn{background:var(--wnb);color:var(--wn)}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+details summary{cursor:pointer;font-weight:600;color:var(--ac)}svg{max-width:100%;height:auto;display:block}svg text{fill:currentColor;font-family:system-ui,Arial,sans-serif}.sc{overflow:auto}
+</style></head><body>
+<div class="hero"><div class="w">
+<div><div class="t">TD25602 · Advanced Aerospace Systems Engineering</div><h1>AgroMap Simulator</h1>
+<p>Digital model untuk mengevaluasi energi UAV pemetaan lahan, dampak sensor multispektral, dan keputusan desain berbasis kebutuhan sistem.</p>
+<div class="hero-meta"><span>MBSE · Topik B</span><span>UAV Fixed-Wing</span><span>Energy & Design Analysis</span></div>
+<div class="author-line"><span>Disusun oleh</span><b>Yohanes Agung Prasetya Putra, S.T.</b><span class="nim">NIM: 25224182</span></div></div>
+<svg class="hero-art" viewBox="0 0 560 250" role="img" aria-label="Ilustrasi UAV fixed-wing untuk pemetaan udara dengan jalur terbang dan grid pemetaan">
+<defs>
+  <linearGradient id="avSky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#163e5b"/><stop offset="1" stop-color="#0b2034"/></linearGradient>
+  <linearGradient id="avWing" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f5fbff"/><stop offset="1" stop-color="#9bb9cc"/></linearGradient>
+  <linearGradient id="avBeam" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7bd8ef" stop-opacity=".55"/><stop offset="1" stop-color="#7bd8ef" stop-opacity="0"/></linearGradient>
+  <pattern id="mapGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#6fc5d7" stroke-width="1" opacity=".36"/></pattern>
+</defs>
+<rect x="8" y="8" width="544" height="234" rx="18" fill="url(#avSky)" stroke="#8bd7e8" stroke-opacity=".28"/>
+<path d="M28 165L150 112L250 150L365 92L532 146V226H28Z" fill="#28536a" opacity=".72"/>
+<path d="M28 165L150 112L250 150L365 92L532 146V226H28Z" fill="url(#mapGrid)"/>
+<path d="M28 190L145 140L253 177L365 118L532 171M28 214L145 164L253 201L365 142L532 195" fill="none" stroke="#8bd7e8" stroke-width="1.5" opacity=".5"/>
+<path d="M82 48C145 4 250 20 300 55S405 88 480 43" fill="none" stroke="#8ce3f1" stroke-width="2.5" stroke-dasharray="7 7" opacity=".9"/>
+<circle cx="82" cy="48" r="5" fill="#d9fbff"/><circle cx="480" cy="43" r="5" fill="#d9fbff"/>
+<g transform="translate(290 83) rotate(-8)">
+  <path d="M-150 0L-46 -10L-20 -22L18 -22L45 -10L150 0L45 10L18 22L-20 22L-46 10Z" fill="url(#avWing)" stroke="#d9eff8" stroke-width="2"/>
+  <path d="M-28 -8L-15 -30L15 -30L28 -8L18 8L-18 8Z" fill="#3e7897" stroke="#e8f7ff" stroke-width="1.5"/>
+  <path d="M-15 -28L-8 -43L8 -43L15 -28" fill="#d9eaf2" stroke="#e8f7ff" stroke-width="1.5"/>
+  <path d="M-118 0H118" stroke="#587f98" stroke-width="2" opacity=".8"/>
+  <path d="M-135 -3L-154 -11M135 -3L154 -11" stroke="#e8f7ff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M-154 -18V-5M154 -18V-5" stroke="#8ce3f1" stroke-width="2.5"/>
+  <path d="M0 22V39" stroke="#e8f7ff" stroke-width="2.5"/>
+  <rect x="-8" y="37" width="16" height="13" rx="3" fill="#f6c96b" stroke="#fff0c9" stroke-width="1.5"/>
+  <circle cx="0" cy="51" r="4" fill="#8ce3f1"/>
+</g>
+<path d="M290 137L253 220H327L290 137Z" fill="url(#avBeam)"/>
+<path d="M290 146L260 215M290 146L320 215" stroke="#8ce3f1" stroke-width="1.5" stroke-dasharray="4 5" opacity=".8"/>
+<g fill="#d9f7ff" font-family="system-ui,Arial,sans-serif" font-size="10" letter-spacing="1.2">
+ <text x="30" y="29">UAV MAPPING SYSTEM</text><text x="397" y="226">GROUND GRID · SURVEY</text>
+</g>
+<g stroke="#8ce3f1" stroke-width="1.5" fill="none" opacity=".85"><path d="M38 75H108V91"/><path d="M435 78H506V95"/><circle cx="108" cy="91" r="3" fill="#8ce3f1"/><circle cx="435" cy="78" r="3" fill="#8ce3f1"/></g>
+</svg>
+</div></div>
+<nav><div class="w"><button class="on" data-t="sim">Simulator</button><button data-t="bnd">Bandingkan desain</button><button data-t="dia">Diagram</button><button data-t="mbse">Model MBSE</button><button data-t="bnt">Bantuan</button></div></nav>
+<main class="w">
+<div class="top-actions"><button class="btn g" id="resetAll" type="button">↺ Reset simulasi</button><button class="btn g" id="printPage" type="button">▤ Cetak / PDF</button></div>
+
+<section id="sim" class="on">
+<div class="steps"><span><b>1</b>Pilih desain</span><span><b>2</b>Atur kondisi</span><span><b>3</b>Baca hasil, geser waktu atau tekan Putar</span></div>
+<div class="lay"><aside>
+<div class="c"><h2>1 · Pilih desain</h2><div class="chips" id="chips"></div></div>
+<div class="c"><h2>2 · Atur kondisi</h2>
+<label class="sw"><input type="checkbox" id="wind"><span class="tg"></span><span><b>Angin hadap +15%</b><small>Daya propulsi naik saat memetakan dan pulang.</small></span></label>
+<label class="sw"><input type="checkbox" id="aged"><span class="tg"></span><span><b>Baterai menua / dingin (90%)</b><small>Energi yang bisa dipakai turun jadi 144 Wh.</small></span></label>
+<label class="sw"><input type="checkbox" id="r4" checked><span class="tg"></span><span><b>Pulang otomatis (R4)</b><small>Pemetaan berhenti bila sisa baterai ≤ ambang. Matikan untuk melihat profil penuh.</small></span></label></div>
+<div class="c"><details><summary>Atur sendiri (lanjutan)</summary><p class="hint">Menggeser slider mengubah desain menjadi "Kustom".</p><div id="sls"></div></details></div>
+</aside>
+<div>
+<div class="vd" id="vd"></div>
+<div class="tiles" id="tiles"></div>
+<div class="c"><h2>Baterai menit demi menit</h2>
+<div class="ctl"><button class="btn" id="play" type="button" aria-label="Putar simulasi">▶ Putar</button><input type="range" id="sc" min="0" value="0"></div>
+<div class="ro" id="ro"></div><svg id="gz" viewBox="0 0 760 64"></svg>
+<svg id="ch" viewBox="0 0 760 300"></svg>
+<p class="hint">Area warna = fase terbang. Garis putus oranye = batas pulang otomatis (R4), merah = cadangan minimal saat mendarat (R3). Garis abu-abu tipis = v1 sebagai pembanding.</p></div>
+<div class="c"><h2>Kenapa hasilnya begini?</h2><ul class="why" id="why"></ul></div>
+<div class="c"><details><summary>Tabel energi tiap fase (profil penuh)</summary><div class="sc"><table id="ph"></table></div><p class="hint">Energi = daya total × durasi / 60. Daya total = propulsi + avionik 15 W + muatan (hanya saat memetakan).</p></details></div>
+</div></div></section>
+
+<section id="bnd"><div class="c"><h2>Semua desain pada kondisi yang dipilih</h2><p class="hint" id="bc"></p><div class="gr" id="cards"></div></div>
+<div class="c"><h2>Seberapa tahan terhadap gangguan?</h2><p class="hint">Hijau: pemetaan 50 menit tercapai dan cadangan aman. Kuning: cadangan aman tetapi pemetaan kurang dari 50 menit. Merah: cadangan saat mendarat di bawah 24 Wh. Isi sel: menit pemetaan | sisa mendarat.</p><div class="sc"><table id="sens"></table></div></div></section>
+
+<section id="dia"><div class="c"><h2>Alur fase terbang (state machine)</h2><p class="hint">Mapping → ReturnHome terjadi bila sisa baterai ≤ 48 Wh (R4) atau rute selesai. Link hilang &gt; 10 detik pada fase terbang mana pun (R5) memicu Failsafe: pulang otomatis.</p>
+<svg viewBox="0 0 760 250"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="currentColor"/></marker><marker id="r" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#dc2626"/></marker></defs>
+<rect x="150" y="14" width="440" height="110" rx="12" fill="none" stroke="#888" stroke-dasharray="5 4"/><text x="158" y="30" font-size="11" opacity=".7">Fase terbang</text>
+<g font-size="12" text-anchor="middle"><rect x="8" y="48" width="106" height="50" rx="10" fill="#dbeafe"/><text x="61" y="70" style="fill:#123">PreFlightCheck</text><text x="61" y="86" font-size="10" style="fill:#123">cek energi, GPS, link</text>
+<rect x="166" y="48" width="96" height="50" rx="10" fill="#fde7c8"/><text x="214" y="70" style="fill:#123">Takeoff</text><text x="214" y="86" font-size="10" style="fill:#123">3 mnt</text>
+<rect x="318" y="48" width="106" height="50" rx="10" fill="#d9f4d2"/><text x="371" y="70" style="fill:#123">Mapping</text><text x="371" y="86" font-size="10" style="fill:#123">50 mnt, muatan aktif</text>
+<rect x="478" y="48" width="100" height="50" rx="10" fill="#dbeafe"/><text x="528" y="70" style="fill:#123">ReturnHome</text><text x="528" y="86" font-size="10" style="fill:#123">7 mnt</text>
+<rect x="636" y="48" width="100" height="50" rx="10" fill="#ecdff7"/><text x="686" y="70" style="fill:#123">Landing</text><text x="686" y="86" font-size="10" style="fill:#123">3 mnt</text>
+<rect x="318" y="170" width="106" height="50" rx="10" fill="#fcd9d9"/><text x="371" y="192" style="fill:#123">Failsafe</text><text x="371" y="208" font-size="10" style="fill:#123">RTH otonom</text></g>
+<g stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#a)"><path d="M114 73H164"/><path d="M262 73H316"/><path d="M424 73H476"/><path d="M578 73H634"/></g>
+<g stroke="#dc2626" stroke-width="1.6" fill="none" marker-end="url(#r)"><path d="M371 124V168"/><path d="M424 195H686V100"/></g>
+<g font-size="10.5" text-anchor="middle"><text x="139" y="66">[cek lulus]</text><text x="289" y="66">[tinggi]</text><text x="450" y="58">[sisa ≤ 48 Wh] R4</text><text x="450" y="70">atau rute selesai</text><text x="606" y="66">[di titik awal]</text><text x="452" y="150" style="fill:#dc2626">[link hilang &gt; 10 s] R5</text><text x="555" y="188" style="fill:#dc2626">[di titik awal]</text></g></svg></div>
+<div class="c"><h2>Aliran daya dan data</h2><p class="hint">Merah = daya (W). Biru putus = data. Dua aliran data menentukan kebutuhan: sisa energi dari baterai ke flight controller (R4) dan heartbeat radio (R5).</p>
+<svg viewBox="0 0 760 250"><defs><marker id="m" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#dc2626"/></marker><marker id="n" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#2563eb"/></marker></defs>
+<g font-size="12" text-anchor="middle"><rect x="10" y="95" width="120" height="56" rx="10" fill="#fcd9d9"/><text x="70" y="119" style="fill:#123">Baterai + BMS</text><text x="70" y="135" font-size="10" style="fill:#123">200 Wh, usable 160</text>
+<rect x="190" y="95" width="100" height="56" rx="10" fill="#fcd9d9"/><text x="240" y="127" style="fill:#123">PDU</text>
+<rect x="370" y="12" width="150" height="50" rx="10" fill="#fde7c8"/><text x="445" y="42" style="fill:#123">Propulsi (ESC+motor)</text>
+<rect x="370" y="100" width="150" height="50" rx="10" fill="#d9f4d2"/><text x="445" y="123" style="fill:#123">Flight Controller</text><text x="445" y="138" font-size="10" style="fill:#123">logika R4 dan R5</text>
+<rect x="370" y="188" width="150" height="50" rx="10" fill="#ecdff7"/><text x="445" y="218" style="fill:#123">Muatan (kamera/sensor)</text>
+<rect x="590" y="100" width="110" height="50" rx="10" fill="#d9f4d2"/><text x="645" y="130" style="fill:#123">Radio ↔ GCS</text></g>
+<g stroke="#dc2626" stroke-width="1.6" fill="none" marker-end="url(#m)"><path d="M130 123H188"/><path d="M290 110L368 42"/><path d="M290 125H368"/><path d="M290 140L368 208"/></g>
+<g stroke="#2563eb" stroke-width="1.5" fill="none" stroke-dasharray="5 4" marker-end="url(#n)"><path d="M522 125H588"/><path d="M445 98V64"/><path d="M445 152V186"/><path d="M130 105C150 70 300 75 368 108"/></g>
+<g font-size="10.5" text-anchor="middle"><text x="326" y="68" style="fill:#dc2626">300/90/70 W</text><text x="330" y="118" style="fill:#dc2626">15 W</text><text x="334" y="190" style="fill:#dc2626">10 / 24 W</text><text x="255" y="78" style="fill:#2563eb">sisa energi (R4)</text><text x="556" y="118" style="fill:#2563eb">heartbeat (R5)</text></g></svg></div>
+<div class="c"><h2>Respons R5 yang dipilih</h2><p>Link hilang &gt; 10 detik → <b>Failsafe: pulang otomatis (RTH)</b>, muatan dimatikan, alarm ke stasiun kendali, tanpa kembali otomatis ke Mapping. Alasan: mendekati stasiun biasanya memulihkan link; energi pulang terburuk (v2 + angin 15%) ≈ 20,1 Wh, sedangkan R4 menjamin sisa ≥ 48 Wh selama memetakan. Loiter menguras cadangan tanpa kemajuan; lanjut misi membuat operator tak bisa membatalkan.</p></div></section>
+
+<section id="mbse">
+<div class="c"><h2>Model MBSE AgroMap</h2><p class="section-intro">Ringkasan keterhubungan kebutuhan, struktur, perilaku, simulasi, dan verifikasi sesuai tugas B1–B7.</p>
+<div class="model-grid">
+<div class="model-box"><span class="tagline">B1 · Requirements</span><h3>Kebutuhan sistem</h3><p>R1: pemetaan minimal 50 menit. R2: massa lepas landas maksimal 5,0 kg. R3: sisa energi saat mendarat minimal 24 Wh. R4: ReturnHome aktif pada sisa energi ≤ 48 Wh. R5: kehilangan komunikasi lebih dari 10 detik memicu respons failsafe.</p></div>
+<div class="model-box"><span class="tagline">B2 · Structure</span><h3>Arsitektur subsistem</h3><p>Struktur pesawat menopang propulsi, energi, avionik, komunikasi, dan muatan. Baterai menyalurkan daya melalui distribusi daya ke motor/ESC, flight controller, radio, serta kamera/sensor.</p></div>
+<div class="model-box"><span class="tagline">B3 · Behaviour</span><h3>Perilaku operasi</h3><p>PreFlightCheck → Takeoff → Mapping → ReturnHome → Landing. Kondisi R4 menghentikan pemetaan dan memerintahkan pulang. R5 memicu Failsafe/RTH saat link hilang lebih dari 10 detik.</p></div>
+<div class="model-box"><span class="tagline">B4–B5 · Analysis</span><h3>Analisis konfigurasi</h3><p>Simulasi energi menggunakan langkah 1 menit. Perubahan v1 ke v2 menaikkan massa dari 4,6 menjadi 5,2 kg dan daya muatan dari 10 menjadi 24 W; dampaknya dinilai terhadap R1–R4.</p></div>
+<div class="model-box"><span class="tagline">B6 · Digital thread</span><h3>Keterlacakan & V&amp;V</h3><p>Setiap kebutuhan dihubungkan dengan elemen desain, parameter simulasi, hasil run, dan bukti verifikasi. Analisis sensitivitas tersedia untuk baterai 90% dan angin hadap +15% pada tab Bandingkan desain.</p></div>
+<div class="model-box"><span class="tagline">B7 · Engineering decision</span><h3>Keputusan desain</h3><p>Gunakan hasil perbandingan untuk memilih konfigurasi yang memenuhi durasi misi, batas massa, dan cadangan energi. Model ini membantu keputusan awal, tetapi belum menggantikan uji terbang dan validasi komponen.</p></div>
+</div></div>
+<div class="c"><h2>Matriks keterlacakan ringkas</h2><p class="hint">Pilih ID kebutuhan untuk melihat bukti dan bagian model yang terkait.</p>
+<div class="ctl"><label for="tracePick"><b>Kebutuhan:</b></label><select id="tracePick" class="ro" style="border:1px solid var(--bd);color:var(--tx);"><option value="R1">R1 · Durasi pemetaan</option><option value="R2">R2 · Batas massa</option><option value="R3">R3 · Cadangan energi</option><option value="R4">R4 · ReturnHome</option><option value="R5">R5 · Kehilangan komunikasi</option></select></div>
+<div id="traceDetail" class="ro" aria-live="polite"></div>
+</div>
+<div class="c"><h2>Antarmuka utama sistem (IBD ringkas)</h2><div class="sc"><table><tr><th>Pengirim</th><th>Aliran</th><th>Penerima</th><th>Fungsi</th></tr>
+<tr><td>Baterai + BMS</td><td>Daya listrik</td><td>PDU</td><td>Sumber energi sistem</td></tr><tr><td>PDU</td><td>Daya [W]</td><td>ESC + motor</td><td>Propulsi UAV</td></tr><tr><td>PDU</td><td>Daya [W]</td><td>Flight Controller / avionik</td><td>Komputasi dan kendali</td></tr><tr><td>PDU</td><td>Daya [W]</td><td>Kamera / sensor</td><td>Pengambilan data lahan</td></tr><tr><td>Flight Controller</td><td>Perintah kendali</td><td>ESC + motor</td><td>Pengaturan gerak dan fase terbang</td></tr><tr><td>Radio ↔ GCS</td><td>Data / heartbeat</td><td>Flight Controller</td><td>Pemantauan link dan pemicu R5</td></tr></table></div></div>
+<div class="c"><h2>Catatan batas validitas</h2><ul><li>Model menggunakan daya konstan pada setiap fase dan pendekatan propulsi sebanding dengan massa.</li><li>Pengaruh angin dimodelkan sebagai kenaikan daya propulsi 15% pada fase pemetaan dan kembali.</li><li>Belum memasukkan variasi cuaca, manuver, degradasi komponen, profil ketinggian, maupun data uji aktual.</li><li>Hasil simulasi merupakan bukti analisis awal, bukan bukti bahwa UAV telah aman atau layak terbang.</li></ul></div>
+</section>
+<section id="bnt"><div class="c"><h2>Apa ini?</h2><p>Drone AgroMap terbang 63 menit: naik (3), memetakan (50), pulang (7), mendarat (3). Baterainya punya <b>160 Wh</b> yang boleh dipakai. Simulator ini menjawab: <b>apakah baterai cukup, dan apa yang berubah bila drone diberi sensor tambahan (v2)?</b></p>
+<p class="hint">Rumus inti: Energi [Wh] = Daya [W] × Waktu [menit] / 60.</p></div>
+<div class="c"><h2>Arti kebutuhan</h2><table><tr><th>ID</th><th>Isi</th><th>Artinya</th></tr><tr><td>R1</td><td>Memetakan ≥ 50 menit</td><td>Waktu pemetaan cukup panjang</td></tr><tr><td>R2</td><td>Massa ≤ 5,0 kg</td><td>Tidak boleh melewati batas berat</td></tr><tr><td>R3</td><td>Sisa saat mendarat ≥ 24 Wh</td><td>Cadangan 15% dari 160 Wh</td></tr><tr><td>R4</td><td>Sisa ≤ 48 Wh → pulang</td><td>Ambang 30% dari 160 Wh; pemetaan dihentikan</td></tr><tr><td>R5</td><td>Link hilang &gt; 10 s</td><td>Pulang otomatis (lihat tab Diagram)</td></tr></table></div>
+<div class="c"><h2>Desain yang tersedia</h2><ul><li><b>v1</b>: desain awal, 4,6 kg, kamera 10 W.</li><li><b>v2</b>: tambah sensor multispektral, 5,2 kg, muatan 24 W.</li><li><b>Alt1</b>: sensor menggantikan kamera, 5,0 kg, muatan 14 W.</li><li><b>Alt1b</b>: Alt1 dengan ambang pulang diturunkan.</li><li><b>Alt2</b>: baterai 240 Wh (massa naik).</li></ul>
+<p class="hint">Asumsi: daya propulsi sebanding dengan massa (soal), daya konstan tiap fase, muatan hanya aktif saat memetakan, persentase R3/R4 dihitung terhadap 160 Wh tetap, waktu pulang selalu 7 menit, langkah simulasi 1 menit. Ini hasil model, bukan bukti performa terbang.</p></div></section>
+</main>
+<footer><div class="w">AgroMap Simulator · Miniproject MBSE TD25602 · Model analisis konseptual untuk pembelajaran.</div></footer>
+<script>
+const M=[{n:"Takeoff",d:3,p:300,pay:0,w:0},{n:"Mapping",d:50,p:90,pay:1,w:1},{n:"Return",d:7,p:90,pay:0,w:1},{n:"Landing",d:3,p:70,pay:0,w:0}];
+const BASE=4.6,REF=160,R1M=50,R2M=5.0,R3F=.15,R4F=.30;
+const phP=(c,ph,w)=>ph.p*c.mass/BASE*(1+(ph.w?w:0))+c.pav+(ph.pay?c.ppay:0);
+const fullE=(c,w)=>{const o={};M.forEach(ph=>o[ph.n]=phP(c,ph,w)*ph.d/60);return o};
+const dThr=c=>{const e=fullE(c,0);return R3F*REF+e.Return+e.Landing+phP(c,M[1],0)/60};
+function sim(c,w,uf,r4){let e=c.nom*c.frac*uf;const e0=e,rows=[];let t=0,map=0,trig=null;
+ for(const ph of M)for(let k=0;k<ph.d;k++){if(ph.n==="Mapping"){if(r4&&e<=c.thr){if(trig===null)trig=t;break}map++}
+  const p=phP(c,ph,w);e-=p/60;t++;rows.push({t,ph:ph.n,p,e,pct:100*e/REF})}
+ const m=rows.filter(r=>r.ph==="Mapping"),eEnd=m.length?m[m.length-1].e:rows[0].e,eL=rows[rows.length-1].e;
+ return{rows,e0,map,trig,eEnd,eL,pct:100*eL/REF,R1:map>=R1M,R2:c.mass<=R2M+1e-9,R3:eL>=R3F*REF}}
+const PR={v1:{mass:4.6,nom:200,frac:.8,pav:15,ppay:10,thr:48},v2:{mass:5.2,nom:200,frac:.8,pav:15,ppay:24,thr:48},alt1:{mass:5.0,nom:200,frac:.8,pav:15,ppay:14,thr:48},alt2:{mass:5.2+40/180,nom:240,frac:.8,pav:15,ppay:24,thr:48}};
+PR.alt1b={...PR.alt1,thr:dThr(PR.alt1)};
+const CH=[["v1","v1","4,6 kg · kamera 10 W"],["v2","v2","5,2 kg · tambah sensor"],["alt1","Alt1","5,0 kg · sensor menggantikan kamera"],["alt1b","Alt1b","Alt1 + ambang pulang diturunkan"],["alt2","Alt2","baterai 240 Wh, 5,42 kg"]];
+const SL=[["mass","Massa lepas landas",4,6,.01,"kg"],["ppay","Daya muatan saat memetakan",0,30,.5,"W"],["nom","Baterai nominal",150,300,5,"Wh"],["thr","Ambang pulang otomatis (R4)",20,80,1,"Wh"]];
+const ID={Takeoff:"Lepas landas",Mapping:"Memetakan",Return:"Pulang",Landing:"Mendarat"},PC={Takeoff:"#fde7c8",Mapping:"#d9f4d2",Return:"#dbeafe",Landing:"#ecdff7"};
+const $=i=>document.getElementById(i),fm=(x,d=2)=>x.toLocaleString("id-ID",{minimumFractionDigits:d,maximumFractionDigits:d});
+let K="v1",S={...PR.v1},R=null,timer=null;
+const sc=()=>({w:$("wind").checked?.15:0,uf:$("aged").checked?.9:1,r4:$("r4").checked});
+$("chips").innerHTML=CH.map(c=>`<button class="chip" data-k="${c[0]}"><b>${c[1]}</b><small>${c[2]}</small></button>`).join("");
+$("sls").innerHTML=SL.map(s=>`<div class="sl"><div><span>${s[1]}</span><b id="v_${s[0]}"></b></div><input type="range" id="s_${s[0]}" min="${s[2]}" max="${s[3]}" step="${s[4]}"></div>`).join("");
+const pill=(ok,a="LULUS",b="GAGAL")=>`<span class="p ${ok?"ok":"bad"}">${ok?a:b}</span>`;
+function syncUI(){document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("on",b.dataset.k===K));SL.forEach(s=>{$("s_"+s[0]).value=S[s[0]];$("v_"+s[0]).textContent=fm(S[s[0]],s[4]<1?(s[4]<.1?2:1):0)+" "+s[5]})}
+function run(reset=true){const {w,uf,r4}=sc();R=sim(S,w,uf,r4);const r=R,fe=fullE(S,w),tot=Object.values(fe).reduce((a,b)=>a+b,0),us=S.nom*S.frac*uf,rem=us-tot;
+ const fails=[];if(!r.R1)fails.push("R1");if(!r.R2)fails.push("R2");if(!r.R3)fails.push("R3");
+ const thin=!fails.length&&r.trig===null&&r.eEnd-S.thr<2,cls=fails.length?"bad":thin?"wn":"ok";
+ $("vd").className="vd "+cls;$("vd").innerHTML=`<div class="i">${fails.length?"❌":thin?"⚠️":"✅"}</div><div><b>${fails.length?"Belum memenuhi: "+fails.join(", "):thin?"Lulus, tetapi sangat tipis":"Semua kebutuhan terpenuhi"}</b>${fails.length?"Lihat penjelasan di bawah, lalu coba desain lain di langkah 1.":thin?"Margin ke batas pulang otomatis hanya "+fm(r.eEnd-S.thr)+" Wh.":"Pada desain dan kondisi ini baterai cukup."}</div>`;
+ const T=(k,t,n,s,ok,wn)=>`<div class="t ${wn?"wn":ok?"ok":"bad"}"><small>${k}</small><div class="n">${n}</div><small>${t}</small><div class="s">${s}</div></div>`;
+ $("tiles").innerHTML=T("R1 · Memetakan","diminta ≥ 50 menit",r.map+" mnt",r.R1?"LULUS":"GAGAL",r.R1)+T("R2 · Massa","batas 5,0 kg",fm(S.mass)+" kg",r.R2?"LULUS":"GAGAL",r.R2)
+  +T("R3 · Sisa saat mendarat","minimal 24 Wh (15%)",fm(r.eL,1)+" Wh",r.R3?"LULUS ("+fm(r.pct,1)+"%)":"GAGAL ("+fm(r.pct,1)+"%)",r.R3)
+  +T("R3 · Profil penuh (tanpa R4)","semua fase dijalankan",fm(rem,1)+" Wh",rem>=24?"LULUS":"GAGAL",rem>=24)
+  +T("R4 · Pulang otomatis","ambang "+fm(S.thr,1)+" Wh",r4?(r.trig!==null?"menit "+r.trig:"tidak terpicu"):"nonaktif",r4?(r.trig!==null?"TERPICU, pemetaan dihentikan":"margin "+fm(r.eEnd-S.thr)+" Wh"):"dimatikan",true,!r4||r.trig!==null||thin);
+ const y=[];if(!r.R2)y.push(`Massa ${fm(S.mass)} kg melebihi batas 5,0 kg sebesar <b>${fm(S.mass-R2M)} kg</b>.`);
+ if(r4&&r.trig!==null)y.push(`Baterai mencapai batas pulang (${fm(S.thr,1)} Wh) pada menit ${r.trig}, jadi pemetaan dihentikan di menit ${r.map} (diminta 50). Pulang otomatis melindungi cadangan, tetapi memotong waktu pemetaan.`);
+ if(rem<24)y.push(`Bila semua fase dijalankan penuh, energi yang dipakai ${fm(tot,1)} Wh dari ${fm(us,0)} Wh, menyisakan ${fm(rem,1)} Wh (minimal 24 Wh).`);
+ if(!fails.length)y.push(thin?"Pemetaan 50 menit nyaris menyentuh batas pulang otomatis. Sedikit angin atau baterai lemah akan memotong pemetaan.":"Cadangan baterai aman pada kondisi ini.");
+ if(fails.length)y.push("Coba: pilih <b>Alt1</b> (sensor menggantikan kamera) atau <b>Alt2</b> (baterai lebih besar), lalu bandingkan di tab Bandingkan desain.");
+ $("why").innerHTML=y.map(t=>`<li>${t}</li>`).join("");
+ let h="<tr><th>Fase</th><th>Durasi [mnt]</th><th>Daya [W]</th><th>Energi [Wh]</th><th>Sisa [Wh]</th></tr>",e=us;M.forEach(ph=>{e-=fe[ph.n];h+=`<tr><td>${ID[ph.n]}</td><td>${ph.d}</td><td>${fm(phP(S,ph,w),1)}</td><td>${fm(fe[ph.n])}</td><td>${fm(e)}</td></tr>`});
+ $("ph").innerHTML=h+`<tr><th>Total</th><th>63</th><th></th><th>${fm(tot)}</th><th>${fm(rem)}</th></tr>`;
+ $("sc").max=r.rows.length;if(reset)$("sc").value=r.rows.length;draw();cmp()}
+function draw(){const r=R,i=+$("sc").value,cur=i?r.rows[i-1]:null,e=cur?cur.e:r.e0;
+ $("ro").innerHTML=cur?`<b>Menit ${cur.t}</b> · ${ID[cur.ph]} · daya ${fm(cur.p,1)} W · sisa baterai <b>${fm(e)} Wh</b> (${fm(cur.pct,1)}% dari 160)`:`<b>Menit 0</b> · siap terbang · baterai ${fm(e)} Wh`;
+ const W=760,sx=v=>10+740*Math.min(v,r.e0)/r.e0,th=S.thr;let g=`<rect x="10" y="26" width="740" height="16" rx="8" fill="#16a34a" opacity=".5"/><rect x="10" y="26" width="${sx(Math.min(th,r.e0))-10}" height="16" fill="#f59e0b" opacity=".75"/><rect x="10" y="26" width="${sx(24)-10}" height="16" rx="8" fill="#dc2626" opacity=".8"/>`;
+ g+=`<text x="${sx(24)}" y="58" font-size="10.5" text-anchor="middle">24 (R3)</text><text x="${sx(th)}" y="58" font-size="10.5" text-anchor="middle">${fm(th,0)} (R4)</text><text x="10" y="58" font-size="10.5">0</text><text x="750" y="58" font-size="10.5" text-anchor="end">${fm(r.e0,0)} Wh</text><path d="M${sx(e)-7} 8L${sx(e)+7} 8L${sx(e)} 24z" fill="currentColor"/><text x="${sx(e)}" y="6" font-size="11" text-anchor="middle" font-weight="700" ${sx(e)<40?'dx="20"':""}>${fm(e,1)} Wh</text>`;$("gz").innerHTML=g;
+ const H=300,L=46,Rr=12,T=12,B=36,x=t=>L+(W-L-Rr)*t/63,y=v=>T+(H-T-B)*(1-v/200);let s="",a=0;
+ r.rows.forEach((q,j)=>{const nx=r.rows[j+1];if(!nx||nx.ph!==q.ph){s+=`<rect x="${x(a)}" y="${T}" width="${x(q.t)-x(a)}" height="${H-T-B}" fill="${PC[q.ph]}" opacity=".5"/><text x="${(x(a)+x(q.t))/2}" y="${T+12}" font-size="10" text-anchor="middle" style="fill:#345">${ID[q.ph]}</text>`;a=q.t}});
+ for(let v=0;v<=200;v+=50)s+=`<line x1="${L}" x2="${W-Rr}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".12"/><text x="${L-6}" y="${y(v)+4}" font-size="11" text-anchor="end" opacity=".7">${v}</text>`;
+ for(let t=0;t<=60;t+=10)s+=`<text x="${x(t)}" y="${H-20}" font-size="11" text-anchor="middle" opacity=".7">${t}</text>`;
+ s+=`<text x="${W/2}" y="${H-6}" font-size="11" text-anchor="middle" opacity=".7">waktu [menit]</text><text transform="rotate(-90 12 150)" x="12" y="150" font-size="11" text-anchor="middle" opacity=".7">sisa baterai [Wh]</text>`;
+ s+=`<line x1="${L}" x2="${W-Rr}" y1="${y(th)}" y2="${y(th)}" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 4"/><line x1="${L}" x2="${W-Rr}" y1="${y(24)}" y2="${y(24)}" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+ const {w,uf,r4}=sc(),b=sim(PR.v1,w,uf,r4);s+=`<polyline fill="none" stroke="currentColor" opacity=".3" stroke-width="1.4" points="${[[0,b.e0],...b.rows.map(q=>[q.t,q.e])].map(p=>x(p[0])+","+y(p[1])).join(" ")}"/>`;
+ s+=`<polyline fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" points="${[[0,r.e0],...r.rows.map(q=>[q.t,q.e])].map(p=>x(p[0])+","+y(p[1])).join(" ")}"/>`;
+ const t0=cur?cur.t:0;s+=`<line x1="${x(t0)}" x2="${x(t0)}" y1="${T}" y2="${H-B}" stroke="currentColor" stroke-width="1.2"/><circle cx="${x(t0)}" cy="${y(e)}" r="6" fill="#2563eb" stroke="#fff" stroke-width="2"/>`;$("ch").innerHTML=s}
+function cmp(){const {w,uf,r4}=sc(),nm=[w?"angin +15%":"tanpa angin",uf<1?"baterai 90%":"baterai 100%",r4?"R4 aktif":"R4 nonaktif"].join(" · ");$("bc").textContent="Kondisi aktif (ubah di tab Simulator): "+nm+".";
+ $("cards").innerHTML=CH.map(([k,n,d])=>{const q=PR[k],s=sim(q,w,uf,r4),c=s.R1&&s.R2&&s.R3?"ok":"bad";return `<div class="t ${c}"><small>${d}</small><div class="n">${n}</div><div class="bar" title="pemetaan ${s.map} dari 50 menit"><i style="width:${Math.min(100,s.map*2)}%;background:${s.R1?"#16a34a":"#f59e0b"}"></i></div><small>memetakan ${s.map} dari 50 menit · sisa mendarat ${fm(s.eL,1)} Wh (${fm(s.pct,1)}%)</small><div style="margin-top:5px">R1 ${pill(s.R1)} R2 ${pill(s.R2)} R3 ${pill(s.R3)}</div></div>`}).join("");
+ let t="<tr><th>Desain</th><th>Normal</th><th>Baterai 90%</th><th>Angin +15%</th><th>90% + angin</th></tr>";CH.forEach(([k,n])=>{t+=`<tr><td>${n}</td>`+[[1,0],[.9,0],[1,.15],[.9,.15]].map(([f,wi])=>{const s=sim(PR[k],wi,f,true);return `<td><span class="p ${s.R1&&s.R3?"ok":s.R3?"wn":"bad"}">${s.map} mnt | ${fm(s.pct,1)}%</span></td>`}).join("")+"</tr>"});$("sens").innerHTML=t}
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{K=b.dataset.k;S={...PR[K]};syncUI();run()});
+SL.forEach(s=>$("s_"+s[0]).oninput=e=>{S[s[0]]=parseFloat(e.target.value);K="custom";syncUI();run()});
+["wind","aged","r4"].forEach(i=>$(i).onchange=()=>run());$("sc").oninput=()=>{stop();draw()};
+function stop(){clearInterval(timer);timer=null;$("play").textContent="▶ Putar"}
+$("play").onclick=()=>{if(timer)return stop();if(+$("sc").value>=R.rows.length)$("sc").value=0;$("play").textContent="⏸ Jeda";timer=setInterval(()=>{const v=+$("sc").value+1;$("sc").value=v;draw();if(v>=R.rows.length)stop()},110)};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");$(b.dataset.t).classList.add("on");scrollTo(0,0)});
+const TRACE={
+R1:"Model perilaku: fase Mapping. Parameter: durasi target 50 menit. Bukti: indikator R1 pada Simulator dan jumlah menit pemetaan pada tabel perbandingan. Verifikasi: simulasi durasi misi.",
+R2:"Model struktur: massa lepas landas konfigurasi. Parameter acuan: maksimum 5,0 kg. Bukti: indikator R2 pada Simulator dan massa tiap desain. Verifikasi: pemeriksaan nilai massa konfigurasi.",
+R3:"Model parametrik energi: energi awal yang dapat digunakan 160 Wh dan cadangan minimum 24 Wh. Bukti: sisa energi saat mendarat serta tabel energi tiap fase. Verifikasi: perhitungan energi dan simulasi profil penuh.",
+R4:"Model perilaku: transisi Mapping → ReturnHome ketika sisa energi ≤ 48 Wh. Bukti: status pemicu R4, garis ambang oranye, dan menit pemicuan pada Simulator. Verifikasi: simulasi dengan R4 aktif.",
+R5:"Model perilaku: kehilangan komunikasi lebih dari 10 detik memicu Failsafe/RTH. Bukti desain: diagram state machine dan aliran heartbeat radio pada tab Diagram. Verifikasi lanjutan: uji komunikasi/HIL; belum disimulasikan sebagai variabel waktu dalam kalkulator ini."
+};
+function showTrace(){const k=$("tracePick").value;$("traceDetail").innerHTML="<b>"+k+"</b> — "+TRACE[k]}
+$("tracePick").addEventListener("change",showTrace);showTrace();
+$("printPage").addEventListener("click",()=>window.print());
+$("resetAll").addEventListener("click",()=>{stop();K="v1";S={...PR.v1};$("wind").checked=false;$("aged").checked=false;$("r4").checked=true;syncUI();run()});
+syncUI();run();
+</script></body></html>
