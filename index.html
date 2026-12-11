@@ -69,6 +69,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--ac)}svg{max-width:100
 #lap .model-box{min-height:120px}
 #lap .steps span{font-size:12px}
 #lap ol{padding-left:22px}#lap ol li{margin:7px 0}
+.guide-card h3{margin:14px 0 6px;color:var(--ac);font-size:15px}.guide-card .gh{font-weight:700}#lap a{color:var(--ac);word-break:break-all}
 
 .explain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
 .explain-box{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px}
@@ -121,6 +122,11 @@ details summary{cursor:pointer;font-weight:600;color:var(--ac)}svg{max-width:100
  body.print-report #lap .p{print-color-adjust:exact;-webkit-print-color-adjust:exact}
  body.print-report #lap .sc{overflow:visible!important}
  body.print-report #lap ol{padding-left:20px}
+ body.print-report #lap a{color:#1e5672!important;text-decoration:underline;word-break:break-all}
+ body.print-report #lap .guide-card{break-inside:auto!important}
+ body.print-report #lap .guide-card h3{break-after:avoid;color:#12344d!important;font-size:10.5pt;margin:12px 0 4px}
+ body.print-report #lap .guide-card li{break-inside:avoid}
+ body.print-report #lap .guide-card table th{background:#eaf0f5!important;color:#12344d!important}
  @page{size:A4;margin:14mm 13mm}
 }
 
@@ -358,6 +364,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--ac)}svg{max-width:100
   <p>AgroMap dikembangkan dalam proyek pembelajaran <b>Model-Based Systems Engineering (MBSE)</b> sebagai sebuah konsep wahana udara tanpa awak (UAV) sayap tetap yang ditujukan untuk membantu kegiatan pemetaan lahan pertanian. Gagasan dasarnya berangkat dari kebutuhan untuk memperoleh informasi kondisi lahan secara lebih luas dan terstruktur. Untuk mendukung misi tersebut, UAV dirancang membawa kamera atau sensor yang dapat merekam informasi permukaan lahan selama penerbangan.</p>
   <p>Dalam misi seperti ini, kemampuan membawa sensor saja belum cukup. Wahana juga harus memiliki struktur yang mampu menampung seluruh perangkat, sistem propulsi yang memadai, sumber energi yang cukup, serta sistem avionik dan komunikasi yang dapat menjaga penerbangan tetap terkendali. Penambahan perangkat dapat meningkatkan kemampuan pengamatan, tetapi pada saat yang sama juga menambah massa dan konsumsi daya. Perubahan kecil pada satu komponen karena itu dapat memengaruhi durasi misi dan cadangan energi saat pesawat kembali mendarat.</p>
   <p>Atas dasar hubungan antarbagian tersebut, proyek AgroMap disusun secara bertahap melalui pendekatan MBSE. Kebutuhan misi terlebih dahulu diterjemahkan menjadi persyaratan sistem, kemudian diuraikan menjadi subsistem dan hubungan antarkomponen. Perilaku UAV selama menjalankan misi—mulai dari persiapan, lepas landas, pemetaan, perjalanan pulang, hingga pendaratan—juga dimodelkan. Setelah struktur dan perilaku sistem ditetapkan, beberapa konfigurasi desain dibandingkan melalui simulasi untuk melihat pengaruh perubahan massa, daya muatan, kapasitas baterai, serta kondisi operasi.</p>
+  <p>Agar analisis tersebut tidak berhenti sebagai perhitungan statis, penulis juga membangun <b>simulator berbasis web</b> yang dikembangkan dan dikelola menggunakan <b>GitHub</b>. Simulator ini memungkinkan pembaca memilih desain, mengubah kondisi operasi, lalu melihat langsung pengaruhnya terhadap durasi pemetaan, sisa energi saat mendarat, dan keputusan pulang otomatis. Kode sumber dan berkas proyek tersedia pada repositori berikut: <a href="https://github.com/praslion29-cmyk/Miniproject-AgroMap" target="_blank" rel="noopener"><b>https://github.com/praslion29-cmyk/Miniproject-AgroMap</b></a>. Petunjuk menjalankan simulator dan membaca hasilnya disajikan pada bagian akhir laporan ini.</p>
  </div>
  <div class="c report-intro">
   <h2>Konteks dan Uraian Tugas</h2>
@@ -477,6 +484,76 @@ details summary{cursor:pointer;font-weight:600;color:var(--ac)}svg{max-width:100
  <div class="c">
   <h2>Inti pembelajaran dari proyek</h2>
   <p>Melalui MBSE, keputusan desain tidak hanya melihat apakah sensor dapat dipasang atau apakah baterai terlihat cukup besar. Setiap perubahan komponen memengaruhi massa, daya, energi, durasi misi, dan keselamatan. Karena itu, kebutuhan harus dihubungkan dengan struktur sistem, perilaku operasi, simulasi, serta rencana verifikasi. Inilah manfaat utama pendekatan MBSE: masalah dapat ditemukan sejak tahap perancangan, sebelum komponen dibeli dan diuji di lapangan.</p>
+ </div>
+ <div class="c guide-card">
+  <h2>Lampiran A · Cara Menjalankan Simulator</h2>
+  <p>Simulator AgroMap berbasis web, sehingga cukup dibuka melalui peramban (browser) tanpa instalasi apa pun.</p>
+  <h3>A.1 Membuka simulator</h3>
+  <ol>
+   <li><b>Buka alamat web berikut</b> di peramban: <a href="https://praslion29-cmyk.github.io/Miniproject-AgroMap/" target="_blank" rel="noopener"><b>https://praslion29-cmyk.github.io/Miniproject-AgroMap/</b></a></li>
+   <li><b>Langsung jalankan simulasi</b> pada tab Simulator, dengan langkah seperti pada bagian A.2.</li>
+  </ol>
+  <h3>A.2 Menjalankan satu simulasi</h3>
+  <ol>
+   <li><b>Pilih desain.</b> Pada langkah &ldquo;1 · Pilih desain&rdquo;, klik salah satu dari v1, v2, Alt1, Alt1b, atau Alt2.</li>
+   <li><b>Atur kondisi.</b> Pada langkah &ldquo;2 · Atur kondisi&rdquo;, aktifkan <i>Angin hadap +15%</i> untuk menambah daya propulsi saat memetakan dan pulang, <i>Baterai menua / dingin (90%)</i> untuk menurunkan energi yang dapat dipakai menjadi 144 Wh, dan <i>Pulang otomatis (R4)</i> untuk menghentikan pemetaan saat sisa baterai mencapai ambang. Matikan R4 bila ingin melihat profil penuh 63 menit.</li>
+   <li><b>(Opsional) Atur parameter sendiri.</b> Buka <i>Atur sendiri (lanjutan)</i>, lalu geser slider massa, daya muatan, baterai nominal, atau ambang pulang. Desain otomatis berganti menjadi &ldquo;Kustom&rdquo;.</li>
+   <li><b>Putar simulasi.</b> Tekan <i>Putar</i> pada bagian &ldquo;Baterai menit demi menit&rdquo; atau geser slider waktu secara manual untuk melihat kondisi baterai pada menit tertentu.</li>
+  </ol>
+  <h3>A.3 Menjelajahi tab lain</h3>
+  <ul>
+   <li><b>Bandingkan desain:</b> menampilkan kelima desain sekaligus pada kondisi yang sedang aktif, beserta tabel ketahanan terhadap gangguan.</li>
+   <li><b>Diagram:</b> alur fase terbang (state machine) serta aliran daya dan data.</li>
+   <li><b>Model MBSE:</b> ringkasan model B1–B7 dan matriks keterlacakan kebutuhan.</li>
+   <li><b>Kamus Istilah:</b> arti istilah teknis; tersedia kolom pencarian.</li>
+   <li><b>Laporan &amp; Analisis:</b> halaman ini. Tombol <i>Cetak khusus laporan</i> mencetak atau menyimpan halaman ini sebagai PDF tanpa tab lain.</li>
+  </ul>
+ </div>
+ <div class="c guide-card">
+  <h2>Lampiran B · Cara Membaca Hasil Simulator</h2>
+  <p>Setiap kali desain atau kondisi diubah, hasil dihitung ulang dengan langkah satu menit. Bacalah dari ringkasan paling atas, lalu turun ke grafik dan tabel pendukung.</p>
+  <h3>B.1 Status keseluruhan (banner)</h3>
+  <table>
+   <tr><th>Tanda</th><th>Arti</th><th>Tindak lanjut</th></tr>
+   <tr><td>✅ Semua kebutuhan terpenuhi</td><td>R1, R2, dan R3 lulus pada desain dan kondisi yang dipilih.</td><td>Uji dengan angin atau baterai menua untuk melihat ketahanannya.</td></tr>
+   <tr><td>⚠️ Lulus, tetapi sangat tipis</td><td>Semua lulus, namun margin ke ambang pulang otomatis kurang dari 2 Wh.</td><td>Anggap rawan: gangguan kecil dapat memotong waktu pemetaan.</td></tr>
+   <tr><td>❌ Belum memenuhi</td><td>Banner menyebut kebutuhan yang gagal (R1, R2, dan/atau R3).</td><td>Baca bagian &ldquo;Kenapa hasilnya begini?&rdquo;, lalu coba desain lain.</td></tr>
+  </table>
+  <h3>B.2 Kartu indikator R1–R4</h3>
+  <table>
+   <tr><th>Kartu</th><th>Yang ditunjukkan</th><th>Cara membaca</th></tr>
+   <tr><td>R1 · Memetakan</td><td>Menit pemetaan yang berhasil dijalankan.</td><td>Lulus bila ≥ 50 menit. Angka lebih kecil berarti pemetaan terpotong.</td></tr>
+   <tr><td>R2 · Massa</td><td>Massa lepas landas desain.</td><td>Lulus bila ≤ 5,0 kg.</td></tr>
+   <tr><td>R3 · Sisa saat mendarat</td><td>Energi tersisa setelah mendarat, beserta persentase dari 160 Wh.</td><td>Lulus bila ≥ 24 Wh (15%).</td></tr>
+   <tr><td>R3 · Profil penuh (tanpa R4)</td><td>Sisa energi bila keempat fase dijalankan penuh selama 63 menit.</td><td>Menunjukkan apakah baterai cukup tanpa bantuan pulang otomatis.</td></tr>
+   <tr><td>R4 · Pulang otomatis</td><td>Apakah ambang pulang tercapai dan pada menit ke berapa.</td><td>&ldquo;Terpicu&rdquo; berarti pemetaan dihentikan lebih awal. &ldquo;Margin&rdquo; berarti jarak (Wh) ke ambang. &ldquo;Nonaktif&rdquo; bila R4 dimatikan.</td></tr>
+  </table>
+  <p class="hint">Warna kartu: hijau = terpenuhi, kuning = perlu perhatian, merah = gagal.</p>
+  <h3>B.3 Grafik baterai menit demi menit</h3>
+  <ul>
+   <li><b>Garis biru tebal</b> adalah sisa energi baterai (Wh) terhadap waktu (menit) untuk desain yang dipilih. Garis abu-abu tipis adalah desain v1 sebagai pembanding pada kondisi yang sama.</li>
+   <li><b>Garis oranye putus-putus</b> menandai ambang pulang otomatis R4 (48 Wh). <b>Garis merah putus-putus</b> menandai batas cadangan R3 (24 Wh).</li>
+   <li><b>Latar berwarna</b> memisahkan fase: lepas landas, memetakan, pulang, dan mendarat. Kemiringan garis menunjukkan laju pemakaian energi; garis paling curam muncul pada fase lepas landas.</li>
+   <li><b>Pita horizontal di atas grafik</b> menunjukkan posisi sisa baterai pada menit yang dipilih: hijau = aman, oranye = di bawah ambang R4, merah = di bawah batas R3.</li>
+  </ul>
+  <h3>B.4 Penjelasan dan tabel energi</h3>
+  <ul>
+   <li><b>&ldquo;Kenapa hasilnya begini?&rdquo;</b> merangkum penyebab hasil dalam kalimat, misalnya kelebihan massa, pemetaan terpotong di menit tertentu, atau saran desain yang layak dicoba.</li>
+   <li><b>Tabel energi tiap fase</b> memuat durasi, daya, energi yang terpakai, dan sisa baterai setelah setiap fase. Energi dihitung dengan rumus <i>Energi [Wh] = Daya [W] × Waktu [menit] / 60</i>.</li>
+  </ul>
+  <h3>B.5 Tab Bandingkan desain</h3>
+  <ul>
+   <li><b>Kartu desain</b> menampilkan menit pemetaan dari target 50 menit (batang hijau bila R1 tercapai), sisa energi saat mendarat, serta status R1, R2, dan R3.</li>
+   <li><b>Tabel ketahanan</b> memakai format &ldquo;menit pemetaan | sisa saat mendarat (% dari 160 Wh)&rdquo; untuk empat kondisi: normal, baterai 90%, angin +15%, dan keduanya sekaligus. <b>Hijau</b>: pemetaan 50 menit tercapai dan cadangan aman. <b>Kuning</b>: cadangan aman, tetapi pemetaan kurang dari 50 menit. <b>Merah</b>: cadangan mendarat di bawah 24 Wh.</li>
+  </ul>
+  <h3>B.6 Contoh membaca hasil</h3>
+  <p>Pilih <b>v2</b> tanpa angin dan dengan baterai normal, R4 aktif. R2 gagal karena massa 5,2 kg melebihi 5,0 kg. Ambang 48 Wh tercapai pada menit 44, sehingga pemetaan berhenti di menit 41 dan R1 gagal (41 dari 50 menit). Namun sisa saat mendarat tetap sekitar 27,8 Wh, di atas batas 24 Wh, sehingga R3 lulus. Artinya pulang otomatis berhasil melindungi cadangan energi, tetapi mengorbankan waktu pemetaan. Pilih <b>Alt1</b> untuk melihat desain yang memenuhi R2 dan R3, dengan pemetaan sekitar 45 menit pada kondisi normal.</p>
+  <h3>B.7 Hal yang perlu diingat</h3>
+  <ul>
+   <li>Hasil simulator adalah perkiraan untuk membandingkan konfigurasi, bukan bukti bahwa UAV aman diterbangkan.</li>
+   <li>Respons R5 (kehilangan komunikasi) ditampilkan pada tab Diagram dan belum dihitung sebagai variabel waktu dalam kalkulator energi.</li>
+   <li>Angka bergantung pada asumsi model (daya konstan per fase, angin seragam, massa dan daya sensor masih asumsi), sehingga perlu dikonfirmasi melalui pengukuran dan uji terbang sesuai rencana T1–T6.</li>
+  </ul>
  </div>
 </section>
 
