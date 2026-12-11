@@ -173,6 +173,20 @@ details summary{cursor:pointer;font-weight:600;color:var(--ac)}svg{max-width:100
 @media(prefers-color-scheme:dark){.mr-ov{background:rgba(0,0,0,.72)}}
 body.mr-open{overflow:hidden}
 @media print{body.mr-open{overflow:visible}}
+
+/* ===== Tab berwarna ===== */
+nav .w{padding-top:7px;gap:5px}
+nav button[data-t]{--tc:#1d4ed8;position:relative;color:var(--tx);border-radius:11px 11px 0 0;padding:11px 15px 11px 13px;background:color-mix(in srgb,var(--tc) 11%,transparent);border-bottom:3px solid color-mix(in srgb,var(--tc) 50%,transparent);transition:background .15s,color .15s}
+nav button[data-t]:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tc);margin-right:8px;vertical-align:1px}
+nav button[data-t]:hover{background:color-mix(in srgb,var(--tc) 22%,transparent);color:var(--tx)}
+nav button[data-t].on{background:var(--tc);color:#fff;border-bottom-color:var(--tc);box-shadow:0 -2px 10px color-mix(in srgb,var(--tc) 35%,transparent)}
+nav button[data-t].on:before{background:#fff}
+nav button[data-t="sim"]{--tc:#1d4ed8}nav button[data-t="bnd"]{--tc:#15803d}nav button[data-t="dia"]{--tc:#6d28d9}
+nav button[data-t="mbse"]{--tc:#c2410c}nav button[data-t="kamus"]{--tc:#0f766e}nav button[data-t="lap"]{--tc:#be123c}nav button[data-t="bnt"]{--tc:#a16207}
+.model-note{display:flex;gap:12px;align-items:flex-start;background:color-mix(in srgb,var(--ac) 10%,var(--cd));border:1px solid color-mix(in srgb,var(--ac) 28%,var(--bd));border-left:5px solid var(--ac);border-radius:12px;padding:11px 14px;margin-bottom:14px;font-size:14px}
+.model-note .mn-i{font-size:22px;line-height:1.2}.model-note .btn{margin-left:6px;padding:5px 13px;white-space:nowrap}
+details.flash{animation:flashd 1.4s ease}@keyframes flashd{0%,60%{background:color-mix(in srgb,var(--ac) 16%,transparent)}100%{background:transparent}}
+@media print{.model-note{display:none}}
 </style></head><body>
 <div class="hero"><div class="w">
 <div><div class="t">TD25602 · Advanced Aerospace Systems Engineering</div><h1>AgroMap Simulator</h1>
@@ -217,13 +231,14 @@ body.mr-open{overflow:hidden}
 
 <section id="sim" class="on">
 <div class="steps"><span><b>1</b>Pilih desain</span><span><b>2</b>Atur kondisi</span><span><b>3</b>Baca hasil, geser waktu atau tekan Putar</span></div>
+<div class="model-note"><span class="mn-i">💡</span><div><b>Di sini tersedia 5 model drone siap pakai</b> (v1, v2, Alt1, Alt1b, dan Alt2). Pilih salah satunya di langkah 1. Mau bikin model sendiri? Masuk ke bagian <b>ATUR SENDIRI</b>, geser slider massa, daya muatan, baterai, dan ambang pulang, lalu SAVE hasilnya. <button class="btn" id="goManual" type="button">Ke Atur sendiri →</button></div></div>
 <div class="lay"><aside>
 <div class="c"><h2>1 · Pilih desain</h2><div class="chips" id="chips"></div></div>
 <div class="c"><h2>2 · Atur kondisi</h2>
 <label class="sw"><input type="checkbox" id="wind"><span class="tg"></span><span><b>Angin hadap +15%</b><small>Daya propulsi naik saat memetakan dan pulang.</small></span></label>
 <label class="sw"><input type="checkbox" id="aged"><span class="tg"></span><span><b>Baterai menua / dingin (90%)</b><small>Energi yang bisa dipakai turun jadi 144 Wh.</small></span></label>
 <label class="sw"><input type="checkbox" id="r4" checked><span class="tg"></span><span><b>Pulang otomatis (R4)</b><small>Pemetaan berhenti bila sisa baterai ≤ ambang. Matikan untuk melihat profil penuh.</small></span></label></div>
-<div class="c"><details><summary>Atur sendiri (lanjutan)</summary><p class="hint">Menggeser slider mengubah desain menjadi "Kustom".</p><div id="sls"></div><div class="mr-actions"><input type="text" id="simName" maxlength="60" placeholder="Nama simulasi (opsional)" aria-label="Nama simulasi"><div class="mr-btns"><button class="btn" id="saveSim" type="button">💾 SAVE</button><button class="btn g" id="viewSim" type="button">📄 LIHAT HASIL SIMULASI</button><button class="btn g" id="printSim" type="button">▤ PRINT</button></div><p class="hint" id="saveHint"></p><p class="hint ok-msg" id="saveMsg" role="status"></p></div></details></div>
+<div class="c"><details id="manualDet"><summary>Atur sendiri (lanjutan)</summary><p class="hint">Menggeser slider mengubah desain menjadi "Kustom".</p><div id="sls"></div><div class="mr-actions"><input type="text" id="simName" maxlength="60" placeholder="Nama simulasi (opsional)" aria-label="Nama simulasi"><div class="mr-btns"><button class="btn" id="saveSim" type="button">💾 SAVE</button><button class="btn g" id="viewSim" type="button">📄 LIHAT HASIL SIMULASI</button><button class="btn g" id="printSim" type="button">▤ PRINT</button></div><p class="hint" id="saveHint"></p><p class="hint ok-msg" id="saveMsg" role="status"></p></div></details></div>
 </aside>
 <div>
 <div class="vd" id="vd"></div>
@@ -813,5 +828,6 @@ $("mrDel").onclick=()=>{const rec=SAVED.find(x=>x.id===selId);if(!rec||!confirm(
 let _t0=document.title;
 window.addEventListener("beforeprint",()=>{if(!$("mrModal").hidden){const rec=SAVED.find(x=>x.id===selId);_t0=document.title;if(rec)document.title="Laporan Simulasi Manual - "+rec.name}});
 window.addEventListener("afterprint",()=>{document.title=_t0});
+$("goManual").onclick=()=>{const d=$("manualDet");d.open=true;d.classList.remove("flash");void d.offsetWidth;d.classList.add("flash");d.scrollIntoView({behavior:"smooth",block:"center"})};
 syncUI();run();
 </script></body></html>
