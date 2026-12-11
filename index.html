@@ -130,6 +130,49 @@ details summary{cursor:pointer;font-weight:600;color:var(--ac)}svg{max-width:100
  @page{size:A4;margin:14mm 13mm}
 }
 
+
+/* ===== Simpan & Laporan Simulasi Manual ===== */
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.mr-actions{margin-top:12px;padding-top:10px;border-top:1px solid var(--bd)}
+.mr-actions input[type=text]{width:100%;padding:8px 11px;border:1px solid var(--bd);border-radius:10px;background:var(--cd);color:var(--tx);font:inherit;font-size:13px;margin-bottom:8px}
+.mr-btns{display:flex;gap:7px;flex-wrap:wrap}
+.mr-actions .hint{margin:7px 0 0}.mr-actions .ok-msg{color:var(--ok);font-weight:600;min-height:1em}
+.mr-ov{position:fixed;inset:0;z-index:50;background:rgba(10,18,30,.62);overflow:auto;padding:16px 10px}
+.mr-ov[hidden]{display:none!important}
+.mr-box{max-width:900px;margin:0 auto}
+.mr-bar{position:sticky;top:0;z-index:3;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:9px 11px;margin-bottom:10px;box-shadow:var(--sh)}
+.mr-bar select{flex:1;min-width:190px;max-width:100%;padding:7px 9px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font:inherit;font-size:13px}
+.mr-paper{--bg:#f3f6fa;--cd:#fff;--tx:#17212f;--mu:#526174;--bd:#d8e0e8;--ok:#16a34a;--okb:#dcfce7;--bad:#dc2626;--badb:#fee2e2;--wn:#d97706;--wnb:#fef3c7;background:#fff;color:#17212f;border-radius:12px;padding:24px 26px;box-shadow:0 6px 30px rgba(0,0,0,.25)}
+.mr-paper h1{font-size:21px;line-height:1.2;margin:2px 0 4px;color:#10243b}
+.mr-paper h2{font-size:14px;color:#12344d;margin:18px 0 7px;padding-bottom:4px;border-bottom:2px solid #1e5672}
+.mr-paper .kick{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#526174;font-weight:700}
+.mr-paper .meta{color:#34465b;font-size:13px;margin:2px 0}
+.mr-paper .vd{margin:14px 0 4px}
+.mr-paper table{font-size:12.5px;margin-bottom:4px}.mr-paper th{background:#eaf0f5;color:#12344d}
+.mr-paper td.l,.mr-paper th.l{text-align:left}
+.mr-paper svg{margin:4px 0}.mr-paper svg text{fill:#526174}
+.mr-scroll{max-height:340px;overflow:auto;border:1px solid var(--bd);border-radius:8px}
+.mr-scroll thead th{position:sticky;top:0}
+.mr-paper .why{margin:4px 0;padding-left:20px}
+.mr-empty{padding:30px 10px;text-align:center;color:#526174}
+@media print{
+ body.mr-open>*:not(#mrModal){display:none!important}
+ body.mr-open #mrModal{position:static!important;display:block!important;background:none!important;padding:0!important;overflow:visible!important}
+ body.mr-open .mr-bar{display:none!important}
+ body.mr-open .mr-box{max-width:none}
+ body.mr-open .mr-paper{box-shadow:none;border-radius:0;padding:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body.mr-open .mr-paper h2{break-after:avoid}
+ body.mr-open .mr-paper .vd,body.mr-open .mr-paper svg{break-inside:avoid}
+ body.mr-open .mr-scroll{max-height:none;overflow:visible;border:0}
+ body.mr-open .mr-scroll thead th{position:static}
+ body.mr-open .mr-paper table{break-inside:auto}
+ body.mr-open .mr-paper thead{display:table-header-group}
+ body.mr-open .mr-paper tr{break-inside:avoid}
+ body.mr-open .mr-paper .p{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+@media(prefers-color-scheme:dark){.mr-ov{background:rgba(0,0,0,.72)}}
+body.mr-open{overflow:hidden}
+@media print{body.mr-open{overflow:visible}}
 </style></head><body>
 <div class="hero"><div class="w">
 <div><div class="t">TD25602 · Advanced Aerospace Systems Engineering</div><h1>AgroMap Simulator</h1>
@@ -180,7 +223,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--ac)}svg{max-width:100
 <label class="sw"><input type="checkbox" id="wind"><span class="tg"></span><span><b>Angin hadap +15%</b><small>Daya propulsi naik saat memetakan dan pulang.</small></span></label>
 <label class="sw"><input type="checkbox" id="aged"><span class="tg"></span><span><b>Baterai menua / dingin (90%)</b><small>Energi yang bisa dipakai turun jadi 144 Wh.</small></span></label>
 <label class="sw"><input type="checkbox" id="r4" checked><span class="tg"></span><span><b>Pulang otomatis (R4)</b><small>Pemetaan berhenti bila sisa baterai ≤ ambang. Matikan untuk melihat profil penuh.</small></span></label></div>
-<div class="c"><details><summary>Atur sendiri (lanjutan)</summary><p class="hint">Menggeser slider mengubah desain menjadi "Kustom".</p><div id="sls"></div></details></div>
+<div class="c"><details><summary>Atur sendiri (lanjutan)</summary><p class="hint">Menggeser slider mengubah desain menjadi "Kustom".</p><div id="sls"></div><div class="mr-actions"><input type="text" id="simName" maxlength="60" placeholder="Nama simulasi (opsional)" aria-label="Nama simulasi"><div class="mr-btns"><button class="btn" id="saveSim" type="button">💾 SAVE</button><button class="btn g" id="viewSim" type="button">📄 LIHAT HASIL SIMULASI</button><button class="btn g" id="printSim" type="button">▤ PRINT</button></div><p class="hint" id="saveHint"></p><p class="hint ok-msg" id="saveMsg" role="status"></p></div></details></div>
 </aside>
 <div>
 <div class="vd" id="vd"></div>
@@ -578,6 +621,10 @@ details summary{cursor:pointer;font-weight:600;color:var(--ac)}svg{max-width:100
 <p class="hint">Asumsi: daya propulsi sebanding dengan massa (soal), daya konstan tiap fase, muatan hanya aktif saat memetakan, persentase R3/R4 dihitung terhadap 160 Wh tetap, waktu pulang selalu 7 menit, langkah simulasi 1 menit. Ini hasil model, bukan bukti performa terbang.</p></div></section>
 </main>
 <footer><div class="w">AgroMap Simulator · Miniproject MBSE TD25602 · Model analisis konseptual untuk pembelajaran · Ringkasan laporan MBSE tersedia pada tab Laporan & Analisis.</div></footer>
+
+<div id="mrModal" class="mr-ov" hidden role="dialog" aria-modal="true" aria-label="Hasil simulasi manual"><div class="mr-box">
+<div class="mr-bar"><b>📄 Hasil Simulasi Manual</b><select id="mrPick" aria-label="Pilih simulasi tersimpan"></select><button class="btn g" id="mrDel" type="button">🗑 Hapus</button><button class="btn" id="mrPrint" type="button">▤ PRINT</button><button class="btn g" id="mrClose" type="button">✕ Tutup</button></div>
+<div class="mr-paper" id="mrBody"></div></div></div>
 <script>
 const M=[{n:"Takeoff",d:3,p:300,pay:0,w:0},{n:"Mapping",d:50,p:90,pay:1,w:1},{n:"Return",d:7,p:90,pay:0,w:1},{n:"Landing",d:3,p:70,pay:0,w:0}];
 const BASE=4.6,REF=160,R1M=50,R2M=5.0,R3F=.15,R4F=.30;
@@ -595,26 +642,29 @@ const CH=[["v1","v1","4,6 kg · kamera 10 W"],["v2","v2","5,2 kg · tambah senso
 const SL=[["mass","Massa lepas landas",4,6,.01,"kg"],["ppay","Daya muatan saat memetakan",0,30,.5,"W"],["nom","Baterai nominal",150,300,5,"Wh"],["thr","Ambang pulang otomatis (R4)",20,80,1,"Wh"]];
 const ID={Takeoff:"Lepas landas",Mapping:"Memetakan",Return:"Pulang",Landing:"Mendarat"},PC={Takeoff:"#fde7c8",Mapping:"#d9f4d2",Return:"#dbeafe",Landing:"#ecdff7"};
 const $=i=>document.getElementById(i),fm=(x,d=2)=>x.toLocaleString("id-ID",{minimumFractionDigits:d,maximumFractionDigits:d});
-let K="v1",S={...PR.v1},R=null,timer=null;
+let K="v1",BK="v1",S={...PR.v1},R=null,timer=null;
 const sc=()=>({w:$("wind").checked?.15:0,uf:$("aged").checked?.9:1,r4:$("r4").checked});
 $("chips").innerHTML=CH.map(c=>`<button class="chip" data-k="${c[0]}"><b>${c[1]}</b><small>${c[2]}</small></button>`).join("");
 $("sls").innerHTML=SL.map(s=>`<div class="sl"><div><span>${s[1]}</span><b id="v_${s[0]}"></b></div><input type="range" id="s_${s[0]}" min="${s[2]}" max="${s[3]}" step="${s[4]}"></div>`).join("");
 const pill=(ok,a="LULUS",b="GAGAL")=>`<span class="p ${ok?"ok":"bad"}">${ok?a:b}</span>`;
-function syncUI(){document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("on",b.dataset.k===K));SL.forEach(s=>{$("s_"+s[0]).value=S[s[0]];$("v_"+s[0]).textContent=fm(S[s[0]],s[4]<1?(s[4]<.1?2:1):0)+" "+s[5]})}
-function run(reset=true){const {w,uf,r4}=sc();R=sim(S,w,uf,r4);const r=R,fe=fullE(S,w),tot=Object.values(fe).reduce((a,b)=>a+b,0),us=S.nom*S.frac*uf,rem=us-tot;
+function syncUI(){document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("on",b.dataset.k===K));SL.forEach(s=>{$("s_"+s[0]).value=S[s[0]];$("v_"+s[0]).textContent=fm(S[s[0]],s[4]<1?(s[4]<.1?2:1):0)+" "+s[5]});updManualUI()}
+function analyze(Sx,w,uf,r4){const r=sim(Sx,w,uf,r4),fe=fullE(Sx,w),tot=Object.values(fe).reduce((a,b)=>a+b,0),us=Sx.nom*Sx.frac*uf,rem=us-tot;
  const fails=[];if(!r.R1)fails.push("R1");if(!r.R2)fails.push("R2");if(!r.R3)fails.push("R3");
- const thin=!fails.length&&r.trig===null&&r.eEnd-S.thr<2,cls=fails.length?"bad":thin?"wn":"ok";
+ const thin=!fails.length&&r.trig===null&&r.eEnd-Sx.thr<2,cls=fails.length?"bad":thin?"wn":"ok";
+ const y=[];if(!r.R2)y.push(`Massa ${fm(Sx.mass)} kg melebihi batas 5,0 kg sebesar <b>${fm(Sx.mass-R2M)} kg</b>.`);
+ if(r4&&r.trig!==null)y.push(`Baterai mencapai batas pulang (${fm(Sx.thr,1)} Wh) pada menit ${r.trig}, jadi pemetaan dihentikan di menit ${r.map} (diminta 50). Pulang otomatis melindungi cadangan, tetapi memotong waktu pemetaan.`);
+ if(rem<24)y.push(`Bila semua fase dijalankan penuh, energi yang dipakai ${fm(tot,1)} Wh dari ${fm(us,0)} Wh, menyisakan ${fm(rem,1)} Wh (minimal 24 Wh).`);
+ if(!fails.length)y.push(thin?"Pemetaan 50 menit nyaris menyentuh batas pulang otomatis. Sedikit angin atau baterai lemah akan memotong pemetaan.":"Cadangan baterai aman pada kondisi ini.");
+ if(fails.length)y.push("Coba: pilih <b>Alt1</b> (sensor menggantikan kamera) atau <b>Alt2</b> (baterai lebih besar), lalu bandingkan di tab Bandingkan desain.");
+ return{r,fe,tot,us,rem,fails,thin,cls,y}}
+function run(reset=true){const {w,uf,r4}=sc();const A=analyze(S,w,uf,r4);R=A.r;const {r,fe,tot,us,rem,fails,thin,cls,y}=A;
  $("vd").className="vd "+cls;$("vd").innerHTML=`<div class="i">${fails.length?"❌":thin?"⚠️":"✅"}</div><div><b>${fails.length?"Belum memenuhi: "+fails.join(", "):thin?"Lulus, tetapi sangat tipis":"Semua kebutuhan terpenuhi"}</b>${fails.length?"Lihat penjelasan di bawah, lalu coba desain lain di langkah 1.":thin?"Margin ke batas pulang otomatis hanya "+fm(r.eEnd-S.thr)+" Wh.":"Pada desain dan kondisi ini baterai cukup."}</div>`;
  const T=(k,t,n,s,ok,wn)=>`<div class="t ${wn?"wn":ok?"ok":"bad"}"><small>${k}</small><div class="n">${n}</div><small>${t}</small><div class="s">${s}</div></div>`;
  $("tiles").innerHTML=T("R1 · Memetakan","diminta ≥ 50 menit",r.map+" mnt",r.R1?"LULUS":"GAGAL",r.R1)+T("R2 · Massa","batas 5,0 kg",fm(S.mass)+" kg",r.R2?"LULUS":"GAGAL",r.R2)
   +T("R3 · Sisa saat mendarat","minimal 24 Wh (15%)",fm(r.eL,1)+" Wh",r.R3?"LULUS ("+fm(r.pct,1)+"%)":"GAGAL ("+fm(r.pct,1)+"%)",r.R3)
   +T("R3 · Profil penuh (tanpa R4)","semua fase dijalankan",fm(rem,1)+" Wh",rem>=24?"LULUS":"GAGAL",rem>=24)
   +T("R4 · Pulang otomatis","ambang "+fm(S.thr,1)+" Wh",r4?(r.trig!==null?"menit "+r.trig:"tidak terpicu"):"nonaktif",r4?(r.trig!==null?"TERPICU, pemetaan dihentikan":"margin "+fm(r.eEnd-S.thr)+" Wh"):"dimatikan",true,!r4||r.trig!==null||thin);
- const y=[];if(!r.R2)y.push(`Massa ${fm(S.mass)} kg melebihi batas 5,0 kg sebesar <b>${fm(S.mass-R2M)} kg</b>.`);
- if(r4&&r.trig!==null)y.push(`Baterai mencapai batas pulang (${fm(S.thr,1)} Wh) pada menit ${r.trig}, jadi pemetaan dihentikan di menit ${r.map} (diminta 50). Pulang otomatis melindungi cadangan, tetapi memotong waktu pemetaan.`);
- if(rem<24)y.push(`Bila semua fase dijalankan penuh, energi yang dipakai ${fm(tot,1)} Wh dari ${fm(us,0)} Wh, menyisakan ${fm(rem,1)} Wh (minimal 24 Wh).`);
- if(!fails.length)y.push(thin?"Pemetaan 50 menit nyaris menyentuh batas pulang otomatis. Sedikit angin atau baterai lemah akan memotong pemetaan.":"Cadangan baterai aman pada kondisi ini.");
- if(fails.length)y.push("Coba: pilih <b>Alt1</b> (sensor menggantikan kamera) atau <b>Alt2</b> (baterai lebih besar), lalu bandingkan di tab Bandingkan desain.");
+
  $("why").innerHTML=y.map(t=>`<li>${t}</li>`).join("");
  let h="<tr><th>Fase</th><th>Durasi [mnt]</th><th>Daya [W]</th><th>Energi [Wh]</th><th>Sisa [Wh]</th></tr>",e=us;M.forEach(ph=>{e-=fe[ph.n];h+=`<tr><td>${ID[ph.n]}</td><td>${ph.d}</td><td>${fm(phP(S,ph,w),1)}</td><td>${fm(fe[ph.n])}</td><td>${fm(e)}</td></tr>`});
  $("ph").innerHTML=h+`<tr><th>Total</th><th>63</th><th></th><th>${fm(tot)}</th><th>${fm(rem)}</th></tr>`;
@@ -641,7 +691,7 @@ function cmp(){const {w,uf,r4}=sc(),nm=[w?"angin melawan +15%":"tanpa angin",uf<
  $("cards").innerHTML=res.map(({n,d,s,f})=>{const c=f.length?"bad":"ok";return `<div class="t ${c}"><div class="n">${n}</div><small>${d}</small><div style="margin:8px 0 3px"><small><b>Waktu pemetaan:</b> ${s.map} dari 50 menit</small></div><div class="bar" title="pemetaan ${s.map} dari 50 menit"><i style="width:${Math.min(100,s.map*2)}%;background:${s.R1?"#16a34a":"#f59e0b"}"></i></div><small style="margin-top:6px"><b>Sisa baterai saat mendarat:</b> ${fm(s.eL,1)} Wh (${fm(s.pct,1)}%), minimal 24 Wh</small><div style="margin-top:7px;line-height:2">${pill(s.R1)} Waktu pemetaan (R1)<br>${pill(s.R2)} Berat (R2)<br>${pill(s.R3)} Sisa baterai (R3)</div><div class="s" style="margin-top:6px">${f.length?"❌ Gagal: "+f.map(r=>FT[r]).join("; "):"✅ Memenuhi semua syarat"}</div></div>`}).join("");
  let t="<tr><th>Desain</th><th>Normal</th><th>Baterai lemah (90%)</th><th>Angin melawan (+15%)</th><th>Baterai lemah + angin</th></tr>";CH.forEach(([k,n,d])=>{t+=`<tr><td><b>${n}</b><br><small>${d}</small></td>`+[[1,0],[.9,0],[1,.15],[.9,.15]].map(([f,wi])=>{const s=sim(PR[k],wi,f,true);return `<td><span class="p ${s.R1&&s.R3?"ok":s.R3?"wn":"bad"}"><b>${s.map} menit</b><br><small>sisa ${fm(s.pct,1)}%</small></span></td>`}).join("")+"</tr>"});$("sens").innerHTML=t}
 document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{K=b.dataset.k;S={...PR[K]};syncUI();run()});
-SL.forEach(s=>$("s_"+s[0]).oninput=e=>{S[s[0]]=parseFloat(e.target.value);K="custom";syncUI();run()});
+SL.forEach(s=>$("s_"+s[0]).oninput=e=>{S[s[0]]=parseFloat(e.target.value);if(K!=="custom")BK=K;K="custom";syncUI();run()});
 ["wind","aged","r4"].forEach(i=>$(i).onchange=()=>run());$("sc").oninput=()=>{stop();draw()};
 function stop(){clearInterval(timer);timer=null;$("play").textContent="▶ Putar"}
 $("play").onclick=()=>{if(timer)return stop();if(+$("sc").value>=R.rows.length)$("sc").value=0;$("play").textContent="⏸ Jeda";timer=setInterval(()=>{const v=+$("sc").value+1;$("sc").value=v;draw();if(v>=R.rows.length)stop()},110)};
@@ -683,6 +733,85 @@ $("printReport").addEventListener("click",()=>{
  // Fallback cleanup for browsers that do not fire afterprint reliably.
  setTimeout(cleanup,1500);
 });
-$("resetAll").addEventListener("click",()=>{stop();K="v1";S={...PR.v1};$("wind").checked=false;$("aged").checked=false;$("r4").checked=true;syncUI();run()});
+$("resetAll").addEventListener("click",()=>{stop();K="v1";BK="v1";S={...PR.v1};$("wind").checked=false;$("aged").checked=false;$("r4").checked=true;syncUI();run()});
+
+/* ===== Simpan & laporan simulasi manual ===== */
+const LSK="agromap_manual_sims_v1";
+let SAVED=[],persist=true,selId=null,msgT=null;
+try{SAVED=JSON.parse(localStorage.getItem(LSK)||"[]");if(!Array.isArray(SAVED))SAVED=[]}catch(e){SAVED=[];persist=false}
+const persistSaved=()=>{try{localStorage.setItem(LSK,JSON.stringify(SAVED));persist=true}catch(e){persist=false}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DN={v1:"v1",v2:"v2",alt1:"Alt1",alt1b:"Alt1b",alt2:"Alt2",custom:"Kustom"};
+const fdt=ts=>new Date(ts).toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+function updManualUI(){const c=K==="custom",n=SAVED.length;
+ $("saveSim").disabled=!c;$("printSim").disabled=!n;
+ $("viewSim").textContent="📄 LIHAT HASIL SIMULASI"+(n?" ("+n+")":"");
+ $("saveHint").textContent=c?"Mode manual aktif. Tekan SAVE untuk menyimpan simulasi ini.":"SAVE aktif setelah kamu menggeser salah satu slider di atas (mode manual)."}
+function flash(t){$("saveMsg").textContent=t;clearTimeout(msgT);msgT=setTimeout(()=>$("saveMsg").textContent="",6000)}
+$("saveSim").onclick=()=>{if(K!=="custom")return;const {w,uf,r4}=sc(),A=analyze(S,w,uf,r4),id=SAVED.reduce((m,x)=>Math.max(m,x.id),0)+1,nm=$("simName").value.trim()||"Simulasi Manual #"+id;
+ SAVED.push({id,name:nm,ts:Date.now(),base:BK,S:{...S},cond:{w,uf,r4},sum:{ok:!A.fails.length,map:A.r.map,eL:A.r.eL,pct:A.r.pct}});
+ if(SAVED.length>50)SAVED.shift();persistSaved();selId=id;$("simName").value="";updManualUI();
+ flash("✔ Tersimpan: "+nm+(persist?"":" (hanya selama halaman terbuka, penyimpanan browser tidak tersedia)"))};
+function reportChart(r,Sx,w,uf,r4){const W=760,H=300,L=46,Rr=12,T=14,B=38,ym=Math.max(200,Math.ceil(r.e0/50)*50),x=t=>L+(W-L-Rr)*t/63,y=v=>T+(H-T-B)*(1-v/ym);let s="",a=0;
+ r.rows.forEach((q,j)=>{const nx=r.rows[j+1];if(!nx||nx.ph!==q.ph){s+=`<rect x="${x(a)}" y="${T}" width="${x(q.t)-x(a)}" height="${H-T-B}" fill="${PC[q.ph]}" opacity=".65"/><text x="${(x(a)+x(q.t))/2}" y="${T+12}" font-size="10" text-anchor="middle" style="fill:#345">${ID[q.ph]}</text>`;a=q.t}});
+ for(let v=0;v<=ym;v+=50)s+=`<line x1="${L}" x2="${W-Rr}" y1="${y(v)}" y2="${y(v)}" stroke="#94a3b8" opacity=".35"/><text x="${L-6}" y="${y(v)+4}" font-size="11" text-anchor="end">${v}</text>`;
+ for(let t=0;t<=60;t+=10)s+=`<text x="${x(t)}" y="${H-22}" font-size="11" text-anchor="middle">${t}</text>`;
+ s+=`<text x="${W/2}" y="${H-8}" font-size="11" text-anchor="middle">waktu [menit]</text><text transform="rotate(-90 12 150)" x="12" y="150" font-size="11" text-anchor="middle">sisa baterai [Wh]</text>`;
+ s+=`<line x1="${L}" x2="${W-Rr}" y1="${y(Sx.thr)}" y2="${y(Sx.thr)}" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 4"/><text x="${W-Rr-2}" y="${y(Sx.thr)-4}" font-size="10" text-anchor="end" style="fill:#b45309">R4 · ${fm(Sx.thr,0)} Wh</text>`;
+ s+=`<line x1="${L}" x2="${W-Rr}" y1="${y(24)}" y2="${y(24)}" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4"/><text x="${W-Rr-2}" y="${y(24)-4}" font-size="10" text-anchor="end" style="fill:#b91c1c">R3 · 24 Wh</text>`;
+ const b=sim(PR.v1,w,uf,r4),pts=o=>[[0,o.e0],...o.rows.map(q=>[q.t,q.e])].map(p=>x(p[0])+","+y(p[1])).join(" ");
+ s+=`<polyline fill="none" stroke="#64748b" opacity=".45" stroke-width="1.4" points="${pts(b)}"/><polyline fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" points="${pts(r)}"/>`;
+ if(r.trig!==null&&r.rows[r.trig-1]){const q=r.rows[r.trig-1];s+=`<circle cx="${x(q.t)}" cy="${y(q.e)}" r="5.5" fill="#f59e0b" stroke="#fff" stroke-width="2"/>`}
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik sisa baterai terhadap waktu">${s}</svg>`}
+function buildReport(rec){const {w,uf,r4}=rec.cond,Sx=rec.S,A=analyze(Sx,w,uf,r4),r=A.r,fe=A.fe,B=PR[rec.base]||PR.v1;
+ const vt=A.fails.length?"Belum memenuhi: "+A.fails.join(", "):A.thin?"Lulus, tetapi sangat tipis":"Semua kebutuhan terpenuhi",
+  vs=A.fails.length?"Lihat penjelasan pada bagian 6 untuk penyebab dan saran perbaikan.":A.thin?"Margin ke batas pulang otomatis hanya "+fm(r.eEnd-Sx.thr)+" Wh.":"Pada desain dan kondisi ini baterai cukup.";
+ const dl=(a,b,d)=>{const q=a-b;return Math.abs(q)<1e-9?"–":(q>0?"+":"−")+fm(Math.abs(q),d)};
+ const prm=(n,k,u,d)=>`<tr><td class="l">${n}</td><td><b>${fm(Sx[k],d)} ${u}</b></td><td>${fm(B[k],d)} ${u}</td><td>${dl(Sx[k],B[k],d)} ${u}</td></tr>`;
+ const r4s=!r4?`<span class="p wn">NONAKTIF</span>`:r.trig!==null?`<span class="p wn">TERPICU</span>`:`<span class="p ok">AMAN</span>`;
+ const r4v=!r4?"dimatikan":r.trig!==null?"terpicu pada menit "+r.trig:"tidak terpicu (margin "+fm(r.eEnd-Sx.thr)+" Wh)";
+ const row=(a,b,c,d)=>`<tr><td class="l">${a}</td><td>${b}</td><td><b>${c}</b></td><td>${d}</td></tr>`;
+ let e=A.us,ph="";M.forEach(p=>{e-=fe[p.n];ph+=`<tr><td class="l">${ID[p.n]}</td><td>${p.d}</td><td>${fm(phP(Sx,p,w),1)}</td><td>${fm(fe[p.n])}</td><td>${fm(e)}</td></tr>`});
+ const mn=r.rows.map(q=>`<tr><td>${q.t}</td><td class="l">${ID[q.ph]}</td><td>${fm(q.p,1)}</td><td>${fm(q.e)}</td><td>${fm(q.pct,1)}%</td></tr>`).join("");
+ return `<div class="kick">AgroMap Simulator · Miniproject MBSE · TD25602</div><h1>Laporan Hasil Simulasi Manual</h1>
+ <p class="meta"><b>${esc(rec.name)}</b> · disimpan ${fdt(rec.ts)}</p><p class="meta">Berawal dari desain <b>${DN[rec.base]||rec.base}</b>, lalu diatur sendiri (Kustom).</p>
+ <div class="vd ${A.cls}"><div class="i">${A.fails.length?"❌":A.thin?"⚠️":"✅"}</div><div><b>${vt}</b>${vs}</div></div>
+ <h2>1 · Parameter masukan</h2><div class="sc"><table><tr><th class="l">Parameter</th><th>Nilai simulasi</th><th>Desain dasar (${DN[rec.base]||rec.base})</th><th>Selisih</th></tr>
+ ${prm("Massa lepas landas","mass","kg",2)}${prm("Daya muatan saat memetakan","ppay","W",1)}${prm("Baterai nominal","nom","Wh",0)}${prm("Ambang pulang otomatis (R4)","thr","Wh",1)}
+ <tr><td class="l">Fraksi energi dapat dipakai</td><td><b>${fm(Sx.frac*100,0)} %</b></td><td>${fm(B.frac*100,0)} %</td><td>–</td></tr><tr><td class="l">Daya avionik</td><td><b>${fm(Sx.pav,0)} W</b></td><td>${fm(B.pav,0)} W</td><td>–</td></tr></table></div>
+ <h2>2 · Kondisi operasi</h2><div class="sc"><table><tr><th class="l">Kondisi</th><th>Pengaturan</th></tr>
+ <tr><td class="l">Angin hadap</td><td><b>${w?"Aktif (+15% daya propulsi)":"Tidak aktif"}</b></td></tr>
+ <tr><td class="l">Kondisi baterai</td><td><b>${uf<1?"Menua / dingin (90%)":"Normal (100%)"}</b></td></tr>
+ <tr><td class="l">Pulang otomatis (R4)</td><td><b>${r4?"Aktif":"Nonaktif"}</b></td></tr>
+ <tr><td class="l">Energi yang dapat dipakai</td><td><b>${fm(A.us,1)} Wh</b></td></tr></table></div>
+ <h2>3 · Hasil terhadap persyaratan</h2><div class="sc"><table><tr><th class="l">Persyaratan</th><th>Target</th><th>Hasil</th><th>Status</th></tr>
+ ${row("R1 · Waktu memetaan","≥ 50 menit",r.map+" menit",pill(r.R1))}${row("R2 · Massa","≤ 5,0 kg",fm(Sx.mass)+" kg",pill(r.R2))}
+ ${row("R3 · Sisa saat mendarat","≥ 24 Wh (15%)",fm(r.eL,1)+" Wh ("+fm(r.pct,1)+"%)",pill(r.R3))}${row("R3 · Profil penuh (tanpa R4)","≥ 24 Wh",fm(A.rem,1)+" Wh",pill(A.rem>=24))}
+ ${row("R4 · Pulang otomatis","ambang "+fm(Sx.thr,1)+" Wh",r4v,r4s)}</table></div>
+ <h2>4 · Ringkasan energi</h2><div class="sc"><table><tr><th class="l">Besaran</th><th>Nilai</th></tr>
+ <tr><td class="l">Energi awal yang dapat dipakai</td><td><b>${fm(r.e0,1)} Wh</b></td></tr><tr><td class="l">Sisa di akhir pemetaan</td><td><b>${fm(r.eEnd,1)} Wh</b></td></tr>
+ <tr><td class="l">Sisa saat mendarat</td><td><b>${fm(r.eL,1)} Wh (${fm(r.pct,1)}% dari 160 Wh)</b></td></tr><tr><td class="l">Lama penerbangan tercatat</td><td><b>${r.rows.length} menit</b></td></tr>
+ <tr><td class="l">Total energi profil penuh (semua fase)</td><td><b>${fm(A.tot,1)} Wh</b></td></tr><tr><td class="l">Sisa pada profil penuh</td><td><b>${fm(A.rem,1)} Wh</b></td></tr></table></div>
+ <h3 style="margin:12px 0 4px">Energi tiap fase (profil penuh)</h3><div class="sc"><table><tr><th class="l">Fase</th><th>Durasi [mnt]</th><th>Daya [W]</th><th>Energi [Wh]</th><th>Sisa [Wh]</th></tr>${ph}<tr><th class="l">Total</th><th>63</th><th></th><th>${fm(A.tot)}</th><th>${fm(A.rem)}</th></tr></table></div>
+ <h2>5 · Grafik baterai menit demi menit</h2>${reportChart(r,Sx,w,uf,r4)}
+ <p class="hint">Area warna = fase terbang. Garis putus oranye = batas pulang otomatis (R4), merah = cadangan minimal saat mendarat (R3). Garis abu-abu tipis = v1 sebagai pembanding${r.trig!==null?". Titik oranye = menit R4 terpicu":""}.</p>
+ <h2>6 · Kenapa hasilnya begini?</h2><ul class="why">${A.y.map(t=>`<li>${t}</li>`).join("")}</ul>
+ <h2>7 · Data menit demi menit</h2><div class="mr-scroll"><table><thead><tr><th>Menit</th><th class="l">Fase</th><th>Daya [W]</th><th>Sisa [Wh]</th><th>Sisa [%]</th></tr></thead><tbody>${mn}</tbody></table></div>
+ <p class="hint" style="margin-top:12px">Model analisis konseptual untuk pembelajaran. Hasil adalah perkiraan untuk membandingkan konfigurasi, bukan bukti bahwa UAV aman diterbangkan.</p>`}
+function fillPick(){const L=[...SAVED].reverse();$("mrPick").innerHTML=L.map(x=>`<option value="${x.id}"${x.id===selId?" selected":""}>${esc(x.name)} · ${fdt(x.ts)} · ${x.sum.ok?"LULUS":"GAGAL"}</option>`).join("");$("mrPick").disabled=$("mrDel").disabled=$("mrPrint").disabled=!L.length}
+function renderReport(){const rec=SAVED.find(x=>x.id===selId);$("mrBody").innerHTML=rec?buildReport(rec):'<div class="mr-empty"><b>Belum ada simulasi tersimpan.</b><br>Buka <i>Atur sendiri (lanjutan)</i>, geser slider, lalu tekan SAVE.</div>'}
+function openReport(id){if(id!=null)selId=id;if(!SAVED.some(x=>x.id===selId))selId=SAVED.length?SAVED[SAVED.length-1].id:null;fillPick();renderReport();$("mrModal").hidden=false;document.body.classList.add("mr-open");$("mrModal").scrollTop=0}
+function closeReport(){$("mrModal").hidden=true;document.body.classList.remove("mr-open")}
+$("viewSim").onclick=()=>openReport();
+$("printSim").onclick=()=>{if(!SAVED.length)return;openReport();setTimeout(()=>window.print(),150)};
+$("mrPrint").onclick=()=>window.print();
+$("mrClose").onclick=closeReport;
+$("mrModal").addEventListener("click",ev=>{if(ev.target===$("mrModal"))closeReport()});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!$("mrModal").hidden)closeReport()});
+$("mrPick").onchange=()=>{selId=+$("mrPick").value;renderReport()};
+$("mrDel").onclick=()=>{const rec=SAVED.find(x=>x.id===selId);if(!rec||!confirm('Hapus simulasi "'+rec.name+'"?'))return;SAVED=SAVED.filter(x=>x.id!==selId);persistSaved();selId=null;updManualUI();openReport()};
+let _t0=document.title;
+window.addEventListener("beforeprint",()=>{if(!$("mrModal").hidden){const rec=SAVED.find(x=>x.id===selId);_t0=document.title;if(rec)document.title="Laporan Simulasi Manual - "+rec.name}});
+window.addEventListener("afterprint",()=>{document.title=_t0});
 syncUI();run();
 </script></body></html>
