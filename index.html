@@ -194,8 +194,22 @@ details summary{cursor:pointer;font-weight:600;color:var(--ac)}svg{max-width:100
 <div class="c"><details><summary>Tabel energi tiap fase (profil penuh)</summary><div class="sc"><table id="ph"></table></div><p class="hint">Energi = daya total × durasi / 60. Daya total = propulsi + avionik 15 W + muatan (hanya saat memetakan).</p></details></div>
 </div></div></section>
 
-<section id="bnd"><div class="c"><h2>Semua desain pada kondisi yang dipilih</h2><p class="hint" id="bc"></p><div class="gr" id="cards"></div></div>
-<div class="c"><h2>Seberapa tahan terhadap gangguan?</h2><p class="hint">Hijau: pemetaan 50 menit tercapai dan cadangan aman. Kuning: cadangan aman tetapi pemetaan kurang dari 50 menit. Merah: cadangan saat mendarat di bawah 24 Wh. Isi sel: menit pemetaan | sisa mendarat.</p><div class="sc"><table id="sens"></table></div></div></section>
+<section id="bnd">
+<div class="c"><h2>Tab ini untuk apa?</h2>
+<p>Di sini kelima desain drone diadu <b>bersamaan pada kondisi yang sama</b>, supaya terlihat mana yang paling layak dipakai. Mau tahu hasilnya kalau ada angin atau baterai melemah? Ubah kondisinya di tab Simulator, lalu kembali ke sini.</p>
+<div class="explain-grid">
+<div class="explain-box"><b>1 · Baca kesimpulan</b>Kalimat di bawah langsung menyebut desain mana yang lolos pada kondisi yang sedang dipilih.</div>
+<div class="explain-box"><b>2 · Lihat kartu tiap desain</b>Garis hijau berarti memenuhi semua syarat, merah berarti ada yang gagal. Batang menunjukkan seberapa jauh waktu pemetaan mendekati 50 menit.</div>
+<div class="explain-box"><b>3 · Cek ketahanannya</b>Tabel paling bawah menguji tiap desain saat baterai melemah dan saat ada angin melawan.</div>
+</div>
+<p class="hint">Tiga syarat yang dinilai: <b>Waktu pemetaan (R1)</b> minimal 50 menit. <b>Berat (R2)</b> maksimal 5,0 kg. <b>Sisa baterai saat mendarat (R3)</b> minimal 24 Wh, sebagai cadangan agar drone tidak kehabisan daya di udara.</p></div>
+<div class="c"><h2>Kesimpulan pada kondisi ini</h2><p id="bsum"></p><p class="hint" id="bc"></p></div>
+<div class="c"><h2>Hasil tiap desain</h2><div class="gr" id="cards"></div></div>
+<div class="c"><h2>Seberapa tahan terhadap gangguan?</h2>
+<p>Tiap desain diuji pada empat kondisi. Kolom kanan lebih berat dari kolom kiri. Makin banyak sel hijau, makin tangguh desainnya.</p>
+<p class="hint"><b>Cara membaca sel:</b> angka tebal = lama pemetaan (target 50 menit). Angka kecil = sisa baterai saat mendarat, dalam persen dari baterai penuh 160 Wh (minimal 15%).</p>
+<p class="hint"><span class="p ok">Hijau</span> pemetaan 50 menit tercapai dan cadangan aman. <span class="p wn">Kuning</span> cadangan aman, tetapi pemetaan kurang dari 50 menit. <span class="p bad">Merah</span> cadangan saat mendarat di bawah batas aman.</p>
+<div class="sc"><table id="sens"></table></div></div></section>
 
 <section id="dia"><div class="c"><h2>Alur fase terbang (state machine)</h2><p class="hint">Mapping → ReturnHome terjadi bila sisa baterai ≤ 48 Wh (R4) atau rute selesai. Link hilang &gt; 10 detik pada fase terbang mana pun (R5) memicu Failsafe: pulang otomatis.</p>
 <svg viewBox="0 0 760 250"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="currentColor"/></marker><marker id="r" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#dc2626"/></marker></defs>
@@ -618,9 +632,14 @@ function draw(){const r=R,i=+$("sc").value,cur=i?r.rows[i-1]:null,e=cur?cur.e:r.
  const {w,uf,r4}=sc(),b=sim(PR.v1,w,uf,r4);s+=`<polyline fill="none" stroke="currentColor" opacity=".3" stroke-width="1.4" points="${[[0,b.e0],...b.rows.map(q=>[q.t,q.e])].map(p=>x(p[0])+","+y(p[1])).join(" ")}"/>`;
  s+=`<polyline fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" points="${[[0,r.e0],...r.rows.map(q=>[q.t,q.e])].map(p=>x(p[0])+","+y(p[1])).join(" ")}"/>`;
  const t0=cur?cur.t:0;s+=`<line x1="${x(t0)}" x2="${x(t0)}" y1="${T}" y2="${H-B}" stroke="currentColor" stroke-width="1.2"/><circle cx="${x(t0)}" cy="${y(e)}" r="6" fill="#2563eb" stroke="#fff" stroke-width="2"/>`;$("ch").innerHTML=s}
-function cmp(){const {w,uf,r4}=sc(),nm=[w?"angin +15%":"tanpa angin",uf<1?"baterai 90%":"baterai 100%",r4?"R4 aktif":"R4 nonaktif"].join(" · ");$("bc").textContent="Kondisi aktif (ubah di tab Simulator): "+nm+".";
- $("cards").innerHTML=CH.map(([k,n,d])=>{const q=PR[k],s=sim(q,w,uf,r4),c=s.R1&&s.R2&&s.R3?"ok":"bad";return `<div class="t ${c}"><small>${d}</small><div class="n">${n}</div><div class="bar" title="pemetaan ${s.map} dari 50 menit"><i style="width:${Math.min(100,s.map*2)}%;background:${s.R1?"#16a34a":"#f59e0b"}"></i></div><small>memetakan ${s.map} dari 50 menit · sisa mendarat ${fm(s.eL,1)} Wh (${fm(s.pct,1)}%)</small><div style="margin-top:5px">R1 ${pill(s.R1)} R2 ${pill(s.R2)} R3 ${pill(s.R3)}</div></div>`}).join("");
- let t="<tr><th>Desain</th><th>Normal</th><th>Baterai 90%</th><th>Angin +15%</th><th>90% + angin</th></tr>";CH.forEach(([k,n])=>{t+=`<tr><td>${n}</td>`+[[1,0],[.9,0],[1,.15],[.9,.15]].map(([f,wi])=>{const s=sim(PR[k],wi,f,true);return `<td><span class="p ${s.R1&&s.R3?"ok":s.R3?"wn":"bad"}">${s.map} mnt | ${fm(s.pct,1)}%</span></td>`}).join("")+"</tr>"});$("sens").innerHTML=t}
+function cmp(){const {w,uf,r4}=sc(),nm=[w?"angin melawan +15%":"tanpa angin",uf<1?"baterai lemah 90%":"baterai normal 100%",r4?"pulang otomatis R4 aktif":"pulang otomatis R4 nonaktif"].join(" · ");$("bc").textContent="Kondisi yang sedang dipilih (ubah di tab Simulator): "+nm+".";
+ const FT={R1:"waktu pemetaan kurang dari 50 menit",R2:"terlalu berat (lebih dari 5,0 kg)",R3:"cadangan baterai saat mendarat kurang dari 24 Wh"};
+ const res=CH.map(([k,n,d])=>{const q=PR[k],s=sim(q,w,uf,r4),f=[!s.R1&&"R1",!s.R2&&"R2",!s.R3&&"R3"].filter(Boolean);return{k,n,d,q,s,f}});
+ const okL=res.filter(x=>!x.f.length);
+ if(okL.length){$("bsum").innerHTML="✅ Pada kondisi ini, <b>"+okL.length+" dari "+res.length+" desain</b> memenuhi semua syarat: <b>"+okL.map(x=>x.n).join(", ")+"</b>."+(okL.length<res.length?" Desain lainnya gagal di sedikitnya satu syarat (lihat kartu di bawah).":"")}
+ else{const b=[...res].sort((x,y)=>x.f.length-y.f.length||y.s.map-x.s.map)[0];$("bsum").innerHTML="❌ Pada kondisi ini <b>belum ada desain yang memenuhi semua syarat</b>. Yang paling dekat adalah <b>"+b.n+"</b>, tetapi "+b.f.map(r=>FT[r]).join(" dan ")+". Coba matikan angin atau baterai lemah di tab Simulator, atau lihat rekomendasi di tab Laporan &amp; Analisis."}
+ $("cards").innerHTML=res.map(({n,d,s,f})=>{const c=f.length?"bad":"ok";return `<div class="t ${c}"><div class="n">${n}</div><small>${d}</small><div style="margin:8px 0 3px"><small><b>Waktu pemetaan:</b> ${s.map} dari 50 menit</small></div><div class="bar" title="pemetaan ${s.map} dari 50 menit"><i style="width:${Math.min(100,s.map*2)}%;background:${s.R1?"#16a34a":"#f59e0b"}"></i></div><small style="margin-top:6px"><b>Sisa baterai saat mendarat:</b> ${fm(s.eL,1)} Wh (${fm(s.pct,1)}%), minimal 24 Wh</small><div style="margin-top:7px;line-height:2">${pill(s.R1)} Waktu pemetaan (R1)<br>${pill(s.R2)} Berat (R2)<br>${pill(s.R3)} Sisa baterai (R3)</div><div class="s" style="margin-top:6px">${f.length?"❌ Gagal: "+f.map(r=>FT[r]).join("; "):"✅ Memenuhi semua syarat"}</div></div>`}).join("");
+ let t="<tr><th>Desain</th><th>Normal</th><th>Baterai lemah (90%)</th><th>Angin melawan (+15%)</th><th>Baterai lemah + angin</th></tr>";CH.forEach(([k,n,d])=>{t+=`<tr><td><b>${n}</b><br><small>${d}</small></td>`+[[1,0],[.9,0],[1,.15],[.9,.15]].map(([f,wi])=>{const s=sim(PR[k],wi,f,true);return `<td><span class="p ${s.R1&&s.R3?"ok":s.R3?"wn":"bad"}"><b>${s.map} menit</b><br><small>sisa ${fm(s.pct,1)}%</small></span></td>`}).join("")+"</tr>"});$("sens").innerHTML=t}
 document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{K=b.dataset.k;S={...PR[K]};syncUI();run()});
 SL.forEach(s=>$("s_"+s[0]).oninput=e=>{S[s[0]]=parseFloat(e.target.value);K="custom";syncUI();run()});
 ["wind","aged","r4"].forEach(i=>$(i).onchange=()=>run());$("sc").oninput=()=>{stop();draw()};
