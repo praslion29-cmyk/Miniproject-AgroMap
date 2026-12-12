@@ -187,6 +187,13 @@ nav button[data-t="mbse"]{--tc:#c2410c}nav button[data-t="kamus"]{--tc:#0f766e}n
 .model-note .mn-i{font-size:22px;line-height:1.2}.model-note .btn{margin-left:6px;padding:5px 13px;white-space:nowrap}
 details.flash{animation:flashd 1.4s ease}@keyframes flashd{0%,60%{background:color-mix(in srgb,var(--ac) 16%,transparent)}100%{background:transparent}}
 @media print{.model-note{display:none}}
+
+/* ===== Bantuan interaktif ===== */
+.hp-fl{display:flex;gap:4px;margin:10px 0}.hp-fl button{flex:var(--d) 1 0;min-width:66px;border:2px solid transparent;border-radius:10px;padding:9px 6px;font:600 13px inherit;font-family:inherit;color:#17212f;cursor:pointer;text-align:center}.hp-fl button small{color:#34465b}.hp-fl button.on{border-color:var(--ac);box-shadow:0 0 0 3px rgba(37,99,235,.25)}
+.hp-det{background:var(--bg);border-radius:12px;padding:10px 13px;font-size:14px}
+.hp-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:8px 0}.hp-row select,.hp-in{padding:7px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--cd);color:var(--tx);font:inherit;font-size:13px}.hp-in{width:100%;margin-bottom:8px}
+.hp-lb{width:110px;font-size:13px}.hp-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.hp-m{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:var(--bg);font-size:13.5px}
+#hpReq details,#hpFaq details{border-bottom:1px solid var(--bd);padding:8px 0}#hpReq summary,#hpFaq summary{color:var(--tx)}#hpReq p,#hpFaq p{margin:6px 0;color:var(--mu);font-size:14px}
 </style></head><body>
 <div class="hero"><div class="w">
 <div><div class="t">TD25602 · Advanced Aerospace Systems Engineering</div><h1>AgroMap Simulator</h1>
@@ -238,7 +245,7 @@ details.flash{animation:flashd 1.4s ease}@keyframes flashd{0%,60%{background:col
 <label class="sw"><input type="checkbox" id="wind"><span class="tg"></span><span><b>Angin hadap +15%</b><small>Daya propulsi naik saat memetakan dan pulang.</small></span></label>
 <label class="sw"><input type="checkbox" id="aged"><span class="tg"></span><span><b>Baterai menua / dingin (90%)</b><small>Energi yang bisa dipakai turun jadi 144 Wh.</small></span></label>
 <label class="sw"><input type="checkbox" id="r4" checked><span class="tg"></span><span><b>Pulang otomatis (R4)</b><small>Pemetaan berhenti bila sisa baterai ≤ ambang. Matikan untuk melihat profil penuh.</small></span></label></div>
-<div class="c"><details id="manualDet"><summary>Atur sendiri (lanjutan)</summary><p class="hint">Menggeser slider mengubah desain menjadi "Kustom".</p><div id="sls"></div><div class="mr-actions"><input type="text" id="simName" maxlength="60" placeholder="Nama simulasi (opsional)" aria-label="Nama simulasi"><div class="mr-btns"><button class="btn" id="saveSim" type="button">💾 SAVE</button><button class="btn g" id="viewSim" type="button">📄 LIHAT HASIL SIMULASI</button><button class="btn g" id="printSim" type="button">▤ PRINT</button></div><p class="hint" id="saveHint"></p><p class="hint ok-msg" id="saveMsg" role="status"></p></div></details></div>
+<div class="c"><details id="manualDet"><summary>Atur sendiri (lanjutan)</summary><p class="hint">Menggeser slider mengubah desain menjadi "Kustom".</p><div id="sls"></div><div class="mr-actions"><input type="text" id="simName" maxlength="60" placeholder="Nama simulasi (opsional)" aria-label="Nama simulasi"><div class="mr-btns"><button class="btn" id="saveSim" type="button">💾 SAVE</button><button class="btn g" id="viewSim" type="button">📄 LIHAT HASIL SIMULASI</button><button class="btn g" id="printSim" type="button">▤ PRINT</button></div><div class="mr-btns" style="margin-top:7px"><button class="btn g" id="expSim" type="button">⬇ EXPORT</button><button class="btn g" id="impSim" type="button">⬆ IMPORT</button><input type="file" id="impFile" accept=".json,application/json" hidden></div><p class="hint" id="saveHint"></p><p class="hint ok-msg" id="saveMsg" role="status"></p></div></details></div>
 </aside>
 <div>
 <div class="vd" id="vd"></div>
@@ -629,16 +636,28 @@ details.flash{animation:flashd 1.4s ease}@keyframes flashd{0%,60%{background:col
  </div>
 </section>
 
-<section id="bnt"><div class="c"><h2>Apa ini?</h2><p>Drone AgroMap terbang 63 menit: naik (3), memetakan (50), pulang (7), mendarat (3). Baterainya punya <b>160 Wh</b> yang boleh dipakai. Simulator ini menjawab: <b>apakah baterai cukup, dan apa yang berubah bila drone diberi sensor tambahan (v2)?</b></p>
-<p class="hint">Rumus inti: Energi [Wh] = Daya [W] × Waktu [menit] / 60.</p></div>
-<div class="c"><h2>Arti kebutuhan</h2><table><tr><th>ID</th><th>Isi</th><th>Artinya</th></tr><tr><td>R1</td><td>Memetakan ≥ 50 menit</td><td>Waktu pemetaan cukup panjang</td></tr><tr><td>R2</td><td>Massa ≤ 5,0 kg</td><td>Tidak boleh melewati batas berat</td></tr><tr><td>R3</td><td>Sisa saat mendarat ≥ 24 Wh</td><td>Cadangan 15% dari 160 Wh</td></tr><tr><td>R4</td><td>Sisa ≤ 48 Wh → pulang</td><td>Ambang 30% dari 160 Wh; pemetaan dihentikan</td></tr><tr><td>R5</td><td>Link hilang &gt; 10 s</td><td>Pulang otomatis (lihat tab Diagram)</td></tr></table></div>
-<div class="c"><h2>Desain yang tersedia</h2><ul><li><b>v1</b>: desain awal, 4,6 kg, kamera 10 W.</li><li><b>v2</b>: tambah sensor multispektral, 5,2 kg, muatan 24 W.</li><li><b>Alt1</b>: sensor menggantikan kamera, 5,0 kg, muatan 14 W.</li><li><b>Alt1b</b>: Alt1 dengan ambang pulang diturunkan.</li><li><b>Alt2</b>: baterai 240 Wh (massa naik).</li></ul>
-<p class="hint">Asumsi: daya propulsi sebanding dengan massa (soal), daya konstan tiap fase, muatan hanya aktif saat memetakan, persentase R3/R4 dihitung terhadap 160 Wh tetap, waktu pulang selalu 7 menit, langkah simulasi 1 menit. Ini hasil model, bukan bukti performa terbang.</p></div></section>
+<section id="bnt">
+<div class="c"><h2>✈️ Apa ini?</h2><p>Drone AgroMap terbang 63 menit. Baterainya punya <b>160 Wh</b> yang boleh dipakai. Simulator ini menjawab: <b>apakah baterai cukup, dan apa yang berubah bila drone diberi sensor tambahan?</b> Rumus intinya: <b>Energi [Wh] = Daya [W] × Waktu [menit] / 60</b>.</p>
+<p class="hint">👆 Klik tiap fase penerbangan di bawah untuk melihat apa yang terjadi dan berapa energinya.</p>
+<div class="hp-fl" id="hpFl"></div>
+<div class="hp-row"><label for="hpMd">Hitung untuk model:</label><select id="hpMd"></select></div>
+<div class="hp-det" id="hpDet"></div></div>
+<div class="c"><h2>🧮 Kalkulator energi mini</h2><p class="hint">Geser untuk merasakan hubungan daya, waktu, dan baterai. Atau pakai tombol fase (nilai model v1).</p>
+<div class="hp-row" id="kpre"></div>
+<div class="ctl"><span class="hp-lb">Daya <b id="kwV"></b></span><input type="range" id="kw" min="0" max="400" step="5" value="115" aria-label="Daya dalam watt"></div>
+<div class="ctl"><span class="hp-lb">Waktu <b id="ktV"></b></span><input type="range" id="kt" min="0" max="63" value="50" aria-label="Waktu dalam menit"></div>
+<div class="bar"><i id="kbar"></i></div><div class="ro" id="kOut"></div></div>
+<div class="c"><h2>📋 Arti kebutuhan R1–R5</h2><div class="hp-row"><button class="btn g" id="hpAll" type="button">Buka semua</button><span class="hint">Klik untuk membaca penjelasannya.</span></div><div id="hpReq"></div></div>
+<div class="c"><h2>🛩️ Kenali 5 model</h2><div class="hp-row"><label for="hpCond">Kondisi:</label><select id="hpCond"><option value="0|1">Normal</option><option value="0.15|1">Angin hadap +15%</option><option value="0|0.9">Baterai lemah 90%</option><option value="0.15|0.9">Angin + baterai lemah</option></select></div>
+<div class="hp-g" id="hpMods"></div><p class="hint">Ringkasan dengan pulang otomatis (R4) aktif. Tombol di tiap kartu membuka Simulator dengan model dan kondisi yang sama.</p></div>
+<div class="c"><h2>❓ Tanya jawab</h2><input type="search" id="hpQ" class="hp-in" placeholder="Cari pertanyaan, misalnya: SAVE, R4, PDF, angin…" aria-label="Cari tanya jawab"><div id="hpFaq"></div><p class="hint" id="hpNo"></p></div>
+<div class="c"><details><summary>Asumsi dan batasan model</summary><p class="hint">Daya propulsi sebanding dengan massa (soal), daya konstan tiap fase, muatan hanya aktif saat memetakan, persentase R3/R4 dihitung terhadap 160 Wh tetap, waktu pulang selalu 7 menit, langkah simulasi 1 menit. Ini hasil model, bukan bukti performa terbang.</p></details></div>
+</section>
 </main>
 <footer><div class="w">AgroMap Simulator · Miniproject MBSE TD25602 · Model analisis konseptual untuk pembelajaran · Ringkasan laporan MBSE tersedia pada tab Laporan & Analisis.</div></footer>
 
 <div id="mrModal" class="mr-ov" hidden role="dialog" aria-modal="true" aria-label="Hasil simulasi manual"><div class="mr-box">
-<div class="mr-bar"><b>📄 Hasil Simulasi Manual</b><select id="mrPick" aria-label="Pilih simulasi tersimpan"></select><button class="btn g" id="mrDel" type="button">🗑 Hapus</button><button class="btn" id="mrPrint" type="button">▤ PRINT</button><button class="btn g" id="mrClose" type="button">✕ Tutup</button></div>
+<div class="mr-bar"><b>📄 Hasil Simulasi Manual</b><select id="mrPick" aria-label="Pilih simulasi tersimpan"></select><button class="btn" id="mrLoad" type="button">↩ Muat ke simulator</button><button class="btn g" id="mrDel" type="button">🗑 Hapus</button><button class="btn" id="mrPrint" type="button">▤ PRINT</button><button class="btn g" id="mrClose" type="button">✕ Tutup</button></div>
 <div class="mr-paper" id="mrBody"></div></div></div>
 <script>
 const M=[{n:"Takeoff",d:3,p:300,pay:0,w:0},{n:"Mapping",d:50,p:90,pay:1,w:1},{n:"Return",d:7,p:90,pay:0,w:1},{n:"Landing",d:3,p:70,pay:0,w:0}];
@@ -759,7 +778,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const DN={v1:"v1",v2:"v2",alt1:"Alt1",alt1b:"Alt1b",alt2:"Alt2",custom:"Kustom"};
 const fdt=ts=>new Date(ts).toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
 function updManualUI(){const c=K==="custom",n=SAVED.length;
- $("saveSim").disabled=!c;$("printSim").disabled=!n;
+ $("saveSim").disabled=!c;$("printSim").disabled=!n;$("expSim").disabled=!n;
  $("viewSim").textContent="📄 LIHAT HASIL SIMULASI"+(n?" ("+n+")":"");
  $("saveHint").textContent=c?"Mode manual aktif. Tekan SAVE untuk menyimpan simulasi ini.":"SAVE aktif setelah kamu menggeser salah satu slider di atas (mode manual)."}
 function flash(t){$("saveMsg").textContent=t;clearTimeout(msgT);msgT=setTimeout(()=>$("saveMsg").textContent="",6000)}
@@ -813,7 +832,7 @@ function buildReport(rec){const {w,uf,r4}=rec.cond,Sx=rec.S,A=analyze(Sx,w,uf,r4
  <h2>6 · Kenapa hasilnya begini?</h2><ul class="why">${A.y.map(t=>`<li>${t}</li>`).join("")}</ul>
  <h2>7 · Data menit demi menit</h2><div class="mr-scroll"><table><thead><tr><th>Menit</th><th class="l">Fase</th><th>Daya [W]</th><th>Sisa [Wh]</th><th>Sisa [%]</th></tr></thead><tbody>${mn}</tbody></table></div>
  <p class="hint" style="margin-top:12px">Model analisis konseptual untuk pembelajaran. Hasil adalah perkiraan untuk membandingkan konfigurasi, bukan bukti bahwa UAV aman diterbangkan.</p>`}
-function fillPick(){const L=[...SAVED].reverse();$("mrPick").innerHTML=L.map(x=>`<option value="${x.id}"${x.id===selId?" selected":""}>${esc(x.name)} · ${fdt(x.ts)} · ${x.sum.ok?"LULUS":"GAGAL"}</option>`).join("");$("mrPick").disabled=$("mrDel").disabled=$("mrPrint").disabled=!L.length}
+function fillPick(){const L=[...SAVED].reverse();$("mrPick").innerHTML=L.map(x=>`<option value="${x.id}"${x.id===selId?" selected":""}>${esc(x.name)} · ${fdt(x.ts)} · ${x.sum.ok?"LULUS":"GAGAL"}</option>`).join("");$("mrPick").disabled=$("mrDel").disabled=$("mrPrint").disabled=$("mrLoad").disabled=!L.length}
 function renderReport(){const rec=SAVED.find(x=>x.id===selId);$("mrBody").innerHTML=rec?buildReport(rec):'<div class="mr-empty"><b>Belum ada simulasi tersimpan.</b><br>Buka <i>Atur sendiri (lanjutan)</i>, geser slider, lalu tekan SAVE.</div>'}
 function openReport(id){if(id!=null)selId=id;if(!SAVED.some(x=>x.id===selId))selId=SAVED.length?SAVED[SAVED.length-1].id:null;fillPick();renderReport();$("mrModal").hidden=false;document.body.classList.add("mr-open");$("mrModal").scrollTop=0}
 function closeReport(){$("mrModal").hidden=true;document.body.classList.remove("mr-open")}
@@ -829,5 +848,64 @@ let _t0=document.title;
 window.addEventListener("beforeprint",()=>{if(!$("mrModal").hidden){const rec=SAVED.find(x=>x.id===selId);_t0=document.title;if(rec)document.title="Laporan Simulasi Manual - "+rec.name}});
 window.addEventListener("afterprint",()=>{document.title=_t0});
 $("goManual").onclick=()=>{const d=$("manualDet");d.open=true;d.classList.remove("flash");void d.offsetWidth;d.classList.add("flash");d.scrollIntoView({behavior:"smooth",block:"center"})};
+
+/* ===== Bantuan interaktif ===== */
+const goTab=t=>document.querySelector('nav button[data-t="'+t+'"]').click();
+const HPD={Takeoff:"Naik ke ketinggian terbang. Motor bekerja paling keras sehingga dayanya tertinggi, tetapi hanya sebentar.",Mapping:"Menyisir lahan sambil sensor aktif. Fase terlama, penentu R1, dan satu-satunya fase saat muatan menyala. Angin hadap menambah daya di sini.",Return:"Pulang ke titik awal. Muatan mati, tetapi angin hadap tetap menambah daya.",Landing:"Turun dan mendarat. Sisa baterai di akhir fase ini yang dinilai R3."};
+$("hpMd").innerHTML=CH.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("");
+$("hpFl").innerHTML=M.map(q=>`<button type="button" data-n="${q.n}" style="--d:${q.d};background:${PC[q.n]}">${ID[q.n]}<br><small>${q.d} mnt</small></button>`).join("");
+let hpPh="Mapping";
+function hpShow(){const k=$("hpMd").value,c=PR[k],q=M.find(x=>x.n===hpPh),pw=phP(c,q,0),e=fullE(c,0)[q.n];
+ document.querySelectorAll("#hpFl button").forEach(b=>b.classList.toggle("on",b.dataset.n===hpPh));
+ $("hpDet").innerHTML=`<b>${ID[hpPh]}</b> · ${q.d} menit<br>${HPD[hpPh]}<br><small>Model ${CH.find(x=>x[0]===k)[1]}: daya total ≈ <b>${fm(pw,0)} W</b>, jadi energi = ${fm(pw,0)} × ${q.d} / 60 = <b>${fm(e,1)} Wh</b>${q.pay?" (sudah termasuk muatan "+fm(c.ppay,0)+" W)":""}.</small>`}
+$("hpFl").onclick=e=>{const b=e.target.closest("button");if(b){hpPh=b.dataset.n;hpShow()}};$("hpMd").onchange=hpShow;hpShow();
+$("kpre").innerHTML=M.map(q=>`<button class="btn g" type="button" data-w="${Math.round(phP(PR.v1,q,0))}" data-t="${q.d}">${ID[q.n]}</button>`).join("");
+function hpCalc(){const w=+$("kw").value,t=+$("kt").value,e=w*t/60,pc=100*e/REF;$("kwV").textContent=w+" W";$("ktV").textContent=t+" menit";
+ $("kbar").style.cssText=`width:${Math.min(100,pc)}%;background:${pc>100?"var(--bad)":pc>70?"var(--wn)":"var(--ok)"}`;
+ $("kOut").innerHTML=`Energi = ${w} × ${t} / 60 = <b>${fm(e,1)} Wh</b> (${fm(pc,0)}% dari 160 Wh).`+(w?` Pada daya ini baterai 160 Wh habis dalam ≈ <b>${fm(REF*60/w,0)} menit</b>.`:"")+(pc>100?" ⚠️ Melebihi energi yang tersedia.":"")}
+$("kpre").onclick=e=>{const b=e.target.closest("button");if(b){$("kw").value=b.dataset.w;$("kt").value=b.dataset.t;hpCalc()}};$("kw").oninput=$("kt").oninput=hpCalc;hpCalc();
+const HQ=[["R1","Memetakan ≥ 50 menit","Drone harus cukup lama di udara untuk menyapu seluruh lahan. Ibarat tukang cat yang harus punya cukup cat untuk satu dinding penuh.","sim","Lihat di Simulator"],
+["R2","Massa ≤ 5,0 kg","Batas berat lepas landas. Makin berat drone, makin besar daya propulsi (dalam model ini sebanding massa), jadi baterai makin cepat habis.","sim","Lihat di Simulator"],
+["R3","Sisa saat mendarat ≥ 24 Wh","Cadangan 15% dari 160 Wh. Ibarat bensin cadangan yang masih ada setelah sampai garasi.","sim","Lihat di Simulator"],
+["R4","Sisa ≤ 48 Wh → pulang otomatis","Ambang 30% dari 160 Wh. Begitu tercapai, pemetaan dihentikan dan drone pulang. Ambangnya harus cukup besar untuk membiayai pulang, mendarat, dan cadangan R3, tetapi kalau terlalu besar waktu pemetaan terpotong.","sim","Lihat di Simulator"],
+["R5","Link hilang > 10 detik → pulang otomatis","Kalau sinyal radio dari pilot terputus lebih dari 10 detik, drone pulang sendiri. Ini belum dihitung sebagai variabel waktu di simulator, tetapi alurnya ada di diagram.","dia","Lihat di Diagram"]];
+$("hpReq").innerHTML=HQ.map(q=>`<details><summary><span class="p ${q[0]=="R5"?"wn":"ok"}">${q[0]}</span> ${q[1]}</summary><p>${q[2]}</p><button class="btn g" type="button" data-go="${q[3]}" style="padding:4px 12px">${q[4]} →</button></details>`).join("");
+$("hpAll").onclick=()=>{const ds=[...document.querySelectorAll("#hpReq details")],o=ds.some(d=>!d.open);ds.forEach(d=>d.open=o);$("hpAll").textContent=o?"Tutup semua":"Buka semua"};
+function hpModels(){const [w,uf]=$("hpCond").value.split("|").map(Number);
+ $("hpMods").innerHTML=CH.map(([k,n,d])=>{const s=sim(PR[k],w,uf,true),f=[!s.R1&&"R1",!s.R2&&"R2",!s.R3&&"R3"].filter(Boolean);
+ return `<div class="hp-m"><b>${n}</b> <span class="p ${f.length?"bad":"ok"}">${f.length?"GAGAL "+f.join(", "):"LULUS"}</span><br><small>${d}</small><br><small>Pemetaan <b>${s.map}</b>/50 mnt · sisa mendarat <b>${fm(s.eL,0)} Wh</b></small><br><button class="btn g" type="button" data-try="${k}" style="margin-top:7px;padding:4px 12px">Coba di Simulator →</button></div>`}).join("")}
+$("hpCond").onchange=hpModels;hpModels();
+$("hpMods").onclick=e=>{const b=e.target.closest("[data-try]");if(!b)return;const [w,uf]=$("hpCond").value.split("|").map(Number);K=b.dataset.try;S={...PR[K]};$("wind").checked=w>0;$("aged").checked=uf<1;$("r4").checked=true;goTab("sim");syncUI();run()};
+document.addEventListener("click",e=>{const b=e.target.closest("#bnt [data-go]");if(b)goTab(b.dataset.go)});
+const HF=[["Apa bedanya R3 dan R4?","R4 adalah pemicu: saat sisa baterai ≤ 48 Wh drone berhenti memetakan dan pulang. R3 adalah hasil akhir: sisa baterai saat mendarat harus ≥ 24 Wh. R4 ada supaya R3 tetap terjaga."],
+["Kenapa desain gagal R1 padahal baterainya cukup?","Karena pulang otomatis (R4) memotong pemetaan begitu sisa baterai menyentuh ambang. Matikan saklar R4 di Simulator untuk melihat profil penuh tanpa pemotongan."],
+["Apa itu mode Kustom?","Mode yang aktif ketika kamu menggeser slider di Atur sendiri. Kamu bebas mengubah massa, daya muatan, baterai, dan ambang pulang untuk membuat model sendiri."],
+["Kenapa tombol SAVE tidak bisa diklik?","SAVE hanya aktif di mode manual. Geser salah satu slider di Atur sendiri dulu, lalu tombolnya menyala."],
+["Simulasi yang disimpan ada di mana?","Di penyimpanan browser (localStorage) pada perangkat ini. Data bisa hilang jika data browser dihapus, memakai mode private, atau berpindah browser atau perangkat. Untuk arsip aman, pakai tombol EXPORT (file .json yang bisa di-IMPORT lagi) atau cetak laporannya ke PDF."],
+["Bagaimana menyimpan laporan jadi PDF?","Klik LIHAT HASIL SIMULASI, lalu PRINT. Di dialog cetak pilih tujuan Save as PDF atau Simpan sebagai PDF."],
+["Apa arti baterai menua / dingin (90%)?","Energi yang bisa dipakai dikali 0,9. Untuk baterai 200 Wh, energinya turun dari 160 Wh menjadi 144 Wh."],
+["Kenapa persentase R3 dan R4 selalu terhadap 160 Wh, termasuk Alt2 (240 Wh)?","Itu asumsi model: acuan tetap 160 Wh. Jadi Alt2 punya energi lebih besar tetapi batas R3 dan R4 tidak ikut membesar."],
+["Apa itu Alt1b?","Alt1 dengan ambang pulang otomatis diturunkan sampai batas terendah yang masih menjaga cadangan R3, sehingga pemetaan berjalan selama mungkin. Pemetaannya tetap bisa kurang dari 50 menit karena energi Alt1 memang terbatas."],
+["Apakah hasil ini membuktikan drone aman diterbangkan?","Tidak. Ini model analisis konseptual untuk membandingkan konfigurasi dan belajar MBSE. Performa terbang nyata perlu pengujian."],
+["MBSE itu apa?","Model-Based Systems Engineering: merancang sistem dengan model (kebutuhan, struktur, perilaku) sebagai pusatnya, bukan dokumen terpisah. Lihat tab Model MBSE dan Kamus Istilah."]];
+$("hpFaq").innerHTML=HF.map(q=>`<details data-s="${esc((q[0]+" "+q[1]).toLowerCase())}"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("");
+$("hpQ").oninput=()=>{const t=$("hpQ").value.trim().toLowerCase();let n=0;document.querySelectorAll("#hpFaq details").forEach(d=>{const m=!t||d.dataset.s.includes(t);d.hidden=!m;d.open=!!t&&m;if(m)n++});$("hpNo").textContent=n?"":"Tidak ada yang cocok. Coba kata kunci lain."};
+
+/* ===== Muat ke simulator + Export/Import ===== */
+$("mrLoad").onclick=()=>{const rec=SAVED.find(x=>x.id===selId);if(!rec)return;
+ S={...rec.S};K="custom";BK=PR[rec.base]?rec.base:"v1";$("wind").checked=rec.cond.w>0;$("aged").checked=rec.cond.uf<1;$("r4").checked=!!rec.cond.r4;
+ closeReport();goTab("sim");$("manualDet").open=true;syncUI();run();$("simName").value=rec.name;flash("↩ Dimuat: "+rec.name+". Geser slider untuk melanjutkan, lalu SAVE sebagai simulasi baru.");
+ $("manualDet").scrollIntoView({behavior:"smooth",block:"center"})};
+$("expSim").onclick=()=>{if(!SAVED.length)return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"agromap-manual-sims",version:1,items:SAVED},null,1)],{type:"application/json"}));
+ a.download="agromap-simulasi-manual-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);flash("⬇ "+SAVED.length+" simulasi diexport.")};
+$("impSim").onclick=()=>$("impFile").click();
+const okN=(o,ks)=>o&&typeof o==="object"&&ks.every(k=>typeof o[k]==="number"&&isFinite(o[k]));
+$("impFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;let add=0,skip=0;
+ try{const d=JSON.parse(await f.text()),it=Array.isArray(d)?d:d.items;if(!Array.isArray(it))throw 0;
+  it.forEach(x=>{if(x&&okN(x.S,["mass","ppay","nom","thr","frac","pav"])&&x.S.mass>0&&x.S.nom>0&&x.cond&&okN(x.cond,["w","uf"])){
+   const id=SAVED.reduce((m,y)=>Math.max(m,y.id),0)+1,Sx={mass:x.S.mass,ppay:x.S.ppay,nom:x.S.nom,thr:x.S.thr,frac:x.S.frac,pav:x.S.pav},c={w:x.cond.w,uf:x.cond.uf,r4:!!x.cond.r4},A=analyze(Sx,c.w,c.uf,c.r4);
+   SAVED.push({id,name:String(x.name||"Simulasi impor #"+id).slice(0,60),ts:typeof x.ts==="number"?x.ts:Date.now(),base:PR[x.base]?x.base:"v1",S:Sx,cond:c,sum:{ok:!A.fails.length,map:A.r.map,eL:A.r.eL,pct:A.r.pct}});add++}else skip++});
+  while(SAVED.length>50)SAVED.shift();persistSaved();updManualUI();flash("⬆ Import selesai: "+add+" ditambahkan"+(skip?", "+skip+" dilewati (format tidak valid)":"")+".")}
+ catch(err){flash("⚠️ File tidak bisa dibaca. Pilih file .json hasil EXPORT dari simulator ini.")}};
 syncUI();run();
 </script></body></html>
