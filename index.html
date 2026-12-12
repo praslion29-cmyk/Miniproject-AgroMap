@@ -194,6 +194,8 @@ details.flash{animation:flashd 1.4s ease}@keyframes flashd{0%,60%{background:col
 .hp-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:8px 0}.hp-row select,.hp-in{padding:7px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--cd);color:var(--tx);font:inherit;font-size:13px}.hp-in{width:100%;margin-bottom:8px}
 .hp-lb{width:110px;font-size:13px}.hp-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.hp-m{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:var(--bg);font-size:13.5px}
 #hpReq details,#hpFaq details{border-bottom:1px solid var(--bd);padding:8px 0}#hpReq summary,#hpFaq summary{color:var(--tx)}#hpReq p,#hpFaq p{margin:6px 0;color:var(--mu);font-size:14px}
+.fx-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:7px 0;border-top:1px solid var(--bd);font-size:13.5px}.fx-row:first-of-type{border:0}
+@media print{body.mr-open .no-print{display:none!important}}
 </style></head><body>
 <div class="hero"><div class="w">
 <div><div class="t">TD25602 · Advanced Aerospace Systems Engineering</div><h1>AgroMap Simulator</h1>
@@ -245,7 +247,7 @@ details.flash{animation:flashd 1.4s ease}@keyframes flashd{0%,60%{background:col
 <label class="sw"><input type="checkbox" id="wind"><span class="tg"></span><span><b>Angin hadap +15%</b><small>Daya propulsi naik saat memetakan dan pulang.</small></span></label>
 <label class="sw"><input type="checkbox" id="aged"><span class="tg"></span><span><b>Baterai menua / dingin (90%)</b><small>Energi yang bisa dipakai turun jadi 144 Wh.</small></span></label>
 <label class="sw"><input type="checkbox" id="r4" checked><span class="tg"></span><span><b>Pulang otomatis (R4)</b><small>Pemetaan berhenti bila sisa baterai ≤ ambang. Matikan untuk melihat profil penuh.</small></span></label></div>
-<div class="c"><details id="manualDet"><summary>Atur sendiri (lanjutan)</summary><p class="hint">Menggeser slider mengubah desain menjadi "Kustom".</p><div id="sls"></div><div class="mr-actions"><input type="text" id="simName" maxlength="60" placeholder="Nama simulasi (opsional)" aria-label="Nama simulasi"><div class="mr-btns"><button class="btn" id="saveSim" type="button">💾 SAVE</button><button class="btn g" id="viewSim" type="button">📄 LIHAT HASIL SIMULASI</button><button class="btn g" id="printSim" type="button">▤ PRINT</button></div><div class="mr-btns" style="margin-top:7px"><button class="btn g" id="expSim" type="button">⬇ EXPORT</button><button class="btn g" id="impSim" type="button">⬆ IMPORT</button><input type="file" id="impFile" accept=".json,application/json" hidden></div><p class="hint" id="saveHint"></p><p class="hint ok-msg" id="saveMsg" role="status"></p></div></details></div>
+<div class="c"><details id="manualDet"><summary>Atur sendiri (lanjutan)</summary><p class="hint">Menggeser slider mengubah desain menjadi "Kustom".</p><div id="sls"></div><div class="mr-actions"><details style="margin-bottom:8px"><summary>Identitas laporan (opsional)</summary><input type="text" id="idNama" maxlength="60" placeholder="Nama" style="margin-top:7px"><input type="text" id="idNim" maxlength="30" placeholder="NIM"><input type="text" id="idKel" maxlength="60" placeholder="Kelompok / mata kuliah"></details><input type="text" id="simName" maxlength="60" placeholder="Nama simulasi (opsional)" aria-label="Nama simulasi"><div class="mr-btns"><button class="btn" id="saveSim" type="button">💾 SAVE</button><button class="btn g" id="viewSim" type="button">📄 LIHAT HASIL SIMULASI</button><button class="btn g" id="printSim" type="button">▤ PRINT</button></div><div class="mr-btns" style="margin-top:7px"><button class="btn g" id="expSim" type="button">⬇ EXPORT</button><button class="btn g" id="impSim" type="button">⬆ IMPORT</button><input type="file" id="impFile" accept=".json,application/json" hidden></div><p class="hint" id="saveHint"></p><p class="hint ok-msg" id="saveMsg" role="status"></p></div></details></div>
 </aside>
 <div>
 <div class="vd" id="vd"></div>
@@ -256,6 +258,7 @@ details.flash{animation:flashd 1.4s ease}@keyframes flashd{0%,60%{background:col
 <svg id="ch" viewBox="0 0 760 300"></svg>
 <p class="hint">Area warna = fase terbang. Garis putus oranye = batas pulang otomatis (R4), merah = cadangan minimal saat mendarat (R3). Garis abu-abu tipis = v1 sebagai pembanding.</p></div>
 <div class="c"><h2>Kenapa hasilnya begini?</h2><ul class="why" id="why"></ul></div>
+<div class="c" id="fixCard" hidden><h2>🔧 Saran perbaikan</h2><div id="fixList"></div></div>
 <div class="c"><details><summary>Tabel energi tiap fase (profil penuh)</summary><div class="sc"><table id="ph"></table></div><p class="hint">Energi = daya total × durasi / 60. Daya total = propulsi + avionik 15 W + muatan (hanya saat memetakan).</p></details></div>
 </div></div></section>
 
@@ -657,7 +660,7 @@ details.flash{animation:flashd 1.4s ease}@keyframes flashd{0%,60%{background:col
 <footer><div class="w">AgroMap Simulator · Miniproject MBSE TD25602 · Model analisis konseptual untuk pembelajaran · Ringkasan laporan MBSE tersedia pada tab Laporan & Analisis.</div></footer>
 
 <div id="mrModal" class="mr-ov" hidden role="dialog" aria-modal="true" aria-label="Hasil simulasi manual"><div class="mr-box">
-<div class="mr-bar"><b>📄 Hasil Simulasi Manual</b><select id="mrPick" aria-label="Pilih simulasi tersimpan"></select><button class="btn" id="mrLoad" type="button">↩ Muat ke simulator</button><button class="btn g" id="mrDel" type="button">🗑 Hapus</button><button class="btn" id="mrPrint" type="button">▤ PRINT</button><button class="btn g" id="mrClose" type="button">✕ Tutup</button></div>
+<div class="mr-bar"><b>📄 Hasil Simulasi Manual</b><select id="mrPick" aria-label="Pilih simulasi tersimpan"></select><button class="btn" id="mrLoad" type="button">↩ Muat ke simulator</button><button class="btn g" id="mrCmp" type="button">⚖ Bandingkan</button><button class="btn g" id="mrDel" type="button">🗑 Hapus</button><button class="btn" id="mrPrint" type="button">▤ PRINT</button><button class="btn g" id="mrClose" type="button">✕ Tutup</button></div>
 <div class="mr-paper" id="mrBody"></div></div></div>
 <script>
 const M=[{n:"Takeoff",d:3,p:300,pay:0,w:0},{n:"Mapping",d:50,p:90,pay:1,w:1},{n:"Return",d:7,p:90,pay:0,w:1},{n:"Landing",d:3,p:70,pay:0,w:0}];
@@ -808,7 +811,7 @@ function buildReport(rec){const {w,uf,r4}=rec.cond,Sx=rec.S,A=analyze(Sx,w,uf,r4
  let e=A.us,ph="";M.forEach(p=>{e-=fe[p.n];ph+=`<tr><td class="l">${ID[p.n]}</td><td>${p.d}</td><td>${fm(phP(Sx,p,w),1)}</td><td>${fm(fe[p.n])}</td><td>${fm(e)}</td></tr>`});
  const mn=r.rows.map(q=>`<tr><td>${q.t}</td><td class="l">${ID[q.ph]}</td><td>${fm(q.p,1)}</td><td>${fm(q.e)}</td><td>${fm(q.pct,1)}%</td></tr>`).join("");
  return `<div class="kick">AgroMap Simulator · Miniproject MBSE · TD25602</div><h1>Laporan Hasil Simulasi Manual</h1>
- <p class="meta"><b>${esc(rec.name)}</b> · disimpan ${fdt(rec.ts)}</p><p class="meta">Berawal dari desain <b>${DN[rec.base]||rec.base}</b>, lalu diatur sendiri (Kustom).</p>
+ <p class="meta"><b>${esc(rec.name)}</b> · disimpan ${fdt(rec.ts)}</p>${idLine()}<p class="meta">Berawal dari desain <b>${DN[rec.base]||rec.base}</b>, lalu diatur sendiri (Kustom).</p>
  <div class="vd ${A.cls}"><div class="i">${A.fails.length?"❌":A.thin?"⚠️":"✅"}</div><div><b>${vt}</b>${vs}</div></div>
  <h2>1 · Parameter masukan</h2><div class="sc"><table><tr><th class="l">Parameter</th><th>Nilai simulasi</th><th>Desain dasar (${DN[rec.base]||rec.base})</th><th>Selisih</th></tr>
  ${prm("Massa lepas landas","mass","kg",2)}${prm("Daya muatan saat memetakan","ppay","W",1)}${prm("Baterai nominal","nom","Wh",0)}${prm("Ambang pulang otomatis (R4)","thr","Wh",1)}
@@ -907,5 +910,35 @@ $("impFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!
    SAVED.push({id,name:String(x.name||"Simulasi impor #"+id).slice(0,60),ts:typeof x.ts==="number"?x.ts:Date.now(),base:PR[x.base]?x.base:"v1",S:Sx,cond:c,sum:{ok:!A.fails.length,map:A.r.map,eL:A.r.eL,pct:A.r.pct}});add++}else skip++});
   while(SAVED.length>50)SAVED.shift();persistSaved();updManualUI();flash("⬆ Import selesai: "+add+" ditambahkan"+(skip?", "+skip+" dilewati (format tidak valid)":"")+".")}
  catch(err){flash("⚠️ File tidak bisa dibaca. Pilih file .json hasil EXPORT dari simulator ini.")}};
+
+/* ===== Saran perbaikan ===== */
+const fxD=s=>s<1?(s<.1?2:1):0;
+function fixSuggest(){const {w,uf,r4}=sc(),card=$("fixCard");if(!analyze(S,w,uf,r4).fails.length){card.hidden=true;return}
+ const ok=v=>!analyze(v,w,uf,r4).fails.length;let out="";
+ SL.forEach(([k,n,mn,mx,st,u])=>{const cand=[];for(let v=mn;v<=mx+1e-9;v+=st){const x=+v.toFixed(4);if(Math.abs(x-S[k])>1e-9)cand.push(x)}
+  cand.sort((a,b)=>Math.abs(a-S[k])-Math.abs(b-S[k]));const x=cand.find(v=>ok({...S,[k]:v}));
+  if(x!==undefined){const d=fxD(st);out+=`<div class="fx-row"><span><b>${n}</b>: ${fm(S[k],d)} → <b>${fm(x,d)} ${u}</b> (${x>S[k]?"+":"−"}${fm(Math.abs(x-S[k]),d)})</span><button class="btn g" type="button" data-fx="${k}" data-v="${x}" style="padding:4px 12px">Terapkan</button></div>`}});
+ $("fixList").innerHTML=`<p class="hint">Perubahan terkecil pada <b>satu parameter</b> (yang lain tetap) agar semua syarat terpenuhi:</p>`+(out||`<p>Tidak ada perubahan satu parameter yang cukup. Coba ubah dua parameter sekaligus, misalnya massa dan baterai, atau matikan angin / baterai lemah.</p>`);card.hidden=false}
+$("fixList").onclick=e=>{const b=e.target.closest("[data-fx]");if(!b)return;if(K!=="custom")BK=K;S[b.dataset.fx]=+b.dataset.v;K="custom";syncUI();run()};
+const _run=run;run=function(...a){_run.apply(this,a);fixSuggest()};
+/* ===== Identitas laporan ===== */
+const IDK="agromap_ident_v1";let IDN={};try{IDN=JSON.parse(localStorage.getItem(IDK)||"{}")}catch(e){}
+["idNama","idNim","idKel"].forEach(i=>{$(i).value=IDN[i]||"";$(i).oninput=()=>{IDN[i]=$(i).value;try{localStorage.setItem(IDK,JSON.stringify(IDN))}catch(e){}}});
+const idLine=()=>{const t=[IDN.idNama,IDN.idNim&&"NIM "+IDN.idNim,IDN.idKel].filter(Boolean).map(esc);return t.length?`<p class="meta">Disusun oleh: <b>${t.join(" · ")}</b></p>`:""};
+/* ===== Bandingkan dua simulasi ===== */
+let cmpMode=false,cmpA=null,cmpB=null;
+const cmpSrc=()=>[...SAVED.map(x=>({key:"s"+x.id,name:x.name,S:x.S,cond:x.cond})),...CH.map(c=>({key:"b"+c[0],name:c[1]+" (bawaan, kondisi normal)",S:PR[c[0]],cond:{w:0,uf:1,r4:true}}))];
+function buildCompare(){const L=cmpSrc();if(!L.some(y=>y.key===cmpA))cmpA=L[0].key;if(!L.some(y=>y.key===cmpB))cmpB=L[1].key;
+ const opt=v=>L.map(y=>`<option value="${y.key}"${y.key===v?" selected":""}>${esc(y.name)}</option>`).join(""),col=k=>{const x=L.find(y=>y.key===k);return{x,A:analyze(x.S,x.cond.w,x.cond.uf,x.cond.r4)}},a=col(cmpA),b=col(cmpB),yn=v=>v?"Ya":"Tidak";
+ const R=[["Massa [kg]",c=>fm(c.x.S.mass)],["Daya muatan [W]",c=>fm(c.x.S.ppay,1)],["Baterai nominal [Wh]",c=>fm(c.x.S.nom,0)],["Ambang R4 [Wh]",c=>fm(c.x.S.thr,1)],["Angin hadap",c=>yn(c.x.cond.w)],["Baterai menua / dingin",c=>yn(c.x.cond.uf<1)],["Pulang otomatis (R4)",c=>yn(c.x.cond.r4)],
+  ["Waktu pemetaan [mnt]",c=>c.A.r.map],["Sisa saat mendarat [Wh]",c=>fm(c.A.r.eL,1)],["Sisa saat mendarat [%]",c=>fm(c.A.r.pct,1)+"%"],["R1 · pemetaan ≥ 50 mnt",c=>pill(c.A.r.R1)],["R2 · massa ≤ 5,0 kg",c=>pill(c.A.r.R2)],["R3 · sisa ≥ 24 Wh",c=>pill(c.A.r.R3)],["Putusan",c=>"<b>"+(c.A.fails.length?"Belum memenuhi: "+c.A.fails.join(", "):c.A.thin?"Lulus, sangat tipis":"Lulus")+"</b>"]];
+ return `<div class="kick">AgroMap Simulator · Miniproject MBSE · TD25602</div><h1>Perbandingan Simulasi</h1>${idLine()}<p class="meta">Dibuat ${fdt(Date.now())}</p>
+ <div class="hp-row no-print"><label for="cmpA">A:</label><select id="cmpA">${opt(cmpA)}</select><label for="cmpB">B:</label><select id="cmpB">${opt(cmpB)}</select></div>
+ <div class="sc"><table><tr><th class="l">Besaran</th><th>A · ${esc(a.x.name)}</th><th>B · ${esc(b.x.name)}</th></tr>${R.map(r=>`<tr><td class="l">${r[0]}</td><td>${r[1](a)}</td><td>${r[1](b)}</td></tr>`).join("")}</table></div>
+ <p class="hint" style="margin-top:12px">Model analisis konseptual untuk pembelajaran. Hasil adalah perkiraan untuk membandingkan konfigurasi.</p>`}
+const _rr=renderReport;renderReport=()=>{if(cmpMode)$("mrBody").innerHTML=buildCompare();else _rr()};
+const _or=openReport;openReport=id=>{cmpMode=false;$("mrCmp").textContent="⚖ Bandingkan";_or(id)};
+$("mrCmp").onclick=()=>{cmpMode=!cmpMode;$("mrCmp").textContent=cmpMode?"📄 Laporan":"⚖ Bandingkan";if(cmpMode)$("mrPrint").disabled=false;renderReport()};
+$("mrBody").onchange=e=>{if(e.target.id==="cmpA"){cmpA=e.target.value;renderReport()}else if(e.target.id==="cmpB"){cmpB=e.target.value;renderReport()}};
 syncUI();run();
 </script></body></html>
