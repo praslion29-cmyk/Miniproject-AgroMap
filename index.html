@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="id"><head><script>try{var t=localStorage.getItem("agromap_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AgroMap Simulator (Miniproject MBSE, Topik B)</title>
 <style>
 :root{--bg:#eef2f8;--cd:#fff;--tx:#17212f;--mu:#62707f;--bd:#e1e7ef;--ac:#2563eb;--ac2:#1e3a8a;--ok:#16a34a;--okb:#dcfce7;--bad:#dc2626;--badb:#fee2e2;--wn:#d97706;--wnb:#fef3c7;--sh:0 2px 10px rgba(20,40,80,.07)}
@@ -189,13 +189,20 @@ details.flash{animation:flashd 1.4s ease}@keyframes flashd{0%,60%{background:col
 @media print{.model-note{display:none}}
 
 /* ===== Bantuan interaktif ===== */
-.hp-fl{display:flex;gap:4px;margin:10px 0}.hp-fl button{flex:var(--d) 1 0;min-width:66px;border:2px solid transparent;border-radius:10px;padding:9px 6px;font:600 13px inherit;font-family:inherit;color:#17212f;cursor:pointer;text-align:center}.hp-fl button small{color:#34465b}.hp-fl button.on{border-color:var(--ac);box-shadow:0 0 0 3px rgba(37,99,235,.25)}
+.hp-fl{display:flex;gap:4px;margin:10px 0}.hp-fl button{flex:var(--d) 1 0;min-width:78px;border:2px solid transparent;border-radius:10px;padding:9px 3px;font:600 13px inherit;font-family:inherit;color:#17212f;cursor:pointer;text-align:center}.hp-fl button small{color:#34465b}.hp-fl button.on{border-color:var(--ac);box-shadow:0 0 0 3px rgba(37,99,235,.25)}
 .hp-det{background:var(--bg);border-radius:12px;padding:10px 13px;font-size:14px}
 .hp-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:8px 0}.hp-row select,.hp-in{padding:7px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--cd);color:var(--tx);font:inherit;font-size:13px}.hp-in{width:100%;margin-bottom:8px}
 .hp-lb{width:110px;font-size:13px}.hp-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.hp-m{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:var(--bg);font-size:13.5px}
 #hpReq details,#hpFaq details{border-bottom:1px solid var(--bd);padding:8px 0}#hpReq summary,#hpFaq summary{color:var(--tx)}#hpReq p,#hpFaq p{margin:6px 0;color:var(--mu);font-size:14px}
 .fx-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:7px 0;border-top:1px solid var(--bd);font-size:13.5px}.fx-row:first-of-type{border:0}
 @media print{body.mr-open .no-print{display:none!important}}
+
+/* ===== Tema manual ===== */
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e131a;--cd:#171f2a;--tx:#e8edf4;--mu:#9aa7b7;--bd:#263241;--ac:#6ea0ff;--ac2:#10234d;--okb:#12351d;--badb:#3d1717;--wnb:#40330f;--sh:none}
+:root[data-theme="light"]{color-scheme:light;--bg:#eef2f8;--cd:#fff;--tx:#17212f;--mu:#62707f;--bd:#e1e7ef;--ac:#2563eb;--ac2:#1e3a8a;--okb:#dcfce7;--badb:#fee2e2;--wnb:#fef3c7;--sh:0 2px 10px rgba(20,40,80,.07)}
+:root[data-theme="dark"] .mr-ov{background:rgba(0,0,0,.72)}
+#themeBtn{position:fixed;right:16px;bottom:16px;z-index:45;width:46px;height:46px;border-radius:50%;border:1px solid var(--bd);background:var(--cd);color:var(--tx);font-size:21px;line-height:1;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+#themeBtn:hover{border-color:var(--ac)}@media print{#themeBtn{display:none!important}}
 </style></head><body>
 <div class="hero"><div class="w">
 <div><div class="t">TD25602 · Advanced Aerospace Systems Engineering</div><h1>AgroMap Simulator</h1>
@@ -659,6 +666,7 @@ details.flash{animation:flashd 1.4s ease}@keyframes flashd{0%,60%{background:col
 </main>
 <footer><div class="w">AgroMap Simulator · Miniproject MBSE TD25602 · Model analisis konseptual untuk pembelajaran · Ringkasan laporan MBSE tersedia pada tab Laporan & Analisis.</div></footer>
 
+<button id="themeBtn" type="button" aria-label="Ganti tema terang atau gelap"></button>
 <div id="mrModal" class="mr-ov" hidden role="dialog" aria-modal="true" aria-label="Hasil simulasi manual"><div class="mr-box">
 <div class="mr-bar"><b>📄 Hasil Simulasi Manual</b><select id="mrPick" aria-label="Pilih simulasi tersimpan"></select><button class="btn" id="mrLoad" type="button">↩ Muat ke simulator</button><button class="btn g" id="mrCmp" type="button">⚖ Bandingkan</button><button class="btn g" id="mrDel" type="button">🗑 Hapus</button><button class="btn" id="mrPrint" type="button">▤ PRINT</button><button class="btn g" id="mrClose" type="button">✕ Tutup</button></div>
 <div class="mr-paper" id="mrBody"></div></div></div>
@@ -940,5 +948,11 @@ const _rr=renderReport;renderReport=()=>{if(cmpMode)$("mrBody").innerHTML=buildC
 const _or=openReport;openReport=id=>{cmpMode=false;$("mrCmp").textContent="⚖ Bandingkan";_or(id)};
 $("mrCmp").onclick=()=>{cmpMode=!cmpMode;$("mrCmp").textContent=cmpMode?"📄 Laporan":"⚖ Bandingkan";if(cmpMode)$("mrPrint").disabled=false;renderReport()};
 $("mrBody").onchange=e=>{if(e.target.id==="cmpA"){cmpA=e.target.value;renderReport()}else if(e.target.id==="cmpB"){cmpB=e.target.value;renderReport()}};
+
+/* ===== Tombol tema ===== */
+const themeNow=()=>document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+function themeUI(){const d=themeNow()==="dark";$("themeBtn").textContent=d?"☀️":"🌙";$("themeBtn").title=d?"Ganti ke mode terang":"Ganti ke mode gelap"}
+$("themeBtn").onclick=()=>{const t=themeNow()==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("agromap_theme",t)}catch(e){}themeUI();run(false)};
+themeUI();
 syncUI();run();
 </script></body></html>
